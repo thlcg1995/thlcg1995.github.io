@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上次</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f5f0;
+      --card: #ffffff;
+      --text: #202724;
+      --muted: #52615f;
+      --accent: #176b63;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151a18;
+        --card: #202724;
+        --text: #f3f5f2;
+        --muted: #bbc7c2;
+        --accent: #79d6c7;
+      }
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 48px 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    h1 {
+      font-size: 22px;
+      line-height: 1.4;
+      margin: 0 0 8px;
+    }
+    p, li {
+      color: var(--muted);
+    }
+    .code {
+      font: 600 32px/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+      letter-spacing: 4px;
+      color: var(--text);
+      margin: 20px 0;
+      word-break: break-all;
+    }
+    ol {
+      padding-left: 20px;
+    }
+    strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card" id="content">
+      <h1>找不到這個頁面</h1>
+    </div>
+  </main>
+  <script>
+    // GitHub Pages 遇到不存在的網址會顯示這一頁（整個網站共用，其他 App 的頁面也在這個網域）；
+    // 只有「上次」的邀請和貼紙網址才顯示說明，其他網址維持「找不到這個頁面」。
+    // 有裝「上次」的 iPhone 點這些連結會直接打開 App，不會看到這一頁。
+    const parts = location.pathname.split('/').filter(Boolean);
+    const content = document.getElementById('content');
+
+    function show(title, blocks) {
+      content.replaceChildren();
+      const heading = document.createElement('h1');
+      heading.textContent = title;
+      content.append(heading, ...blocks);
+    }
+
+    function paragraph(text) {
+      const element = document.createElement('p');
+      element.textContent = text;
+      return element;
+    }
+
+    function steps(items) {
+      const list = document.createElement('ol');
+      for (const text of items) {
+        const item = document.createElement('li');
+        item.textContent = text;
+        list.append(item);
+      }
+      return list;
+    }
+
+    if (parts[0] === 'join' && parts[1]) {
+      // 邀請碼只會有英文字母和數字，其他字元一律拿掉
+      const code = parts[1].toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+      const codeElement = document.createElement('div');
+      codeElement.className = 'code';
+      codeElement.textContent = code;
+      document.title = '「上次」群組邀請';
+      show('你收到「上次」的群組邀請', [
+        paragraph('邀請碼：'),
+        codeElement,
+        steps([
+          '先在 iPhone 安裝「上次」（目前還在測試，請向邀請你的人詢問安裝方式）。',
+          '打開「上次」，點左上角的群組按鈕（兩個人的圖示），再點「用邀請碼加入別的群組」。',
+          '輸入上面的邀請碼和你的稱呼。',
+        ]),
+        paragraph('邀請碼 7 天內有效，只能用一次。已經裝好「上次」的 iPhone，點邀請連結會直接打開 App。'),
+      ]);
+    } else if (parts[0] === 't') {
+      document.title = '「上次」貼紙';
+      show('這是「上次」的 NFC 貼紙', [
+        paragraph('用 iPhone 碰一下貼紙，再點跳出來的通知，就會記錄。'),
+        paragraph('要先安裝「上次」，並加入這張貼紙所屬的群組。'),
+      ]);
+    }
+  </script>
+</body>
+</html>
