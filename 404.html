@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>上次</title>
+  <title>找不到這個頁面</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -114,7 +114,7 @@
         ]),
         paragraph('邀請碼 7 天內有效，只能用一次。已經裝好「上次」的 iPhone，點邀請連結會直接打開 App。'),
       ]);
-    } else if (parts[0] === 't') {
+    } else if (parts[0] === 't' && parts[1]) {
       document.title = '「上次」貼紙';
       show('這是「上次」的 NFC 貼紙', [
         paragraph('用 iPhone 碰一下貼紙，再點跳出來的通知，就會記錄。'),
