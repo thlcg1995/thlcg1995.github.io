@@ -17,6 +17,8 @@
 .shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
 .shots figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 .toc{columns:2;column-gap:28px}
+.platforms{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.platforms a{background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600;text-decoration:none}
+.steps>li figure{margin:10px 0 4px}.wide img{max-width:450px;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}.tall img{max-width:240px;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
 .note{background:var(--card);border-radius:14px;padding:14px 18px;margin:14px 0;color:var(--muted)}
 h2{scroll-margin-top:16px}
 </style>
@@ -30,7 +32,9 @@ h2{scroll-margin-top:16px}
 <article id="zh">
 <h1>設定教學</h1>
 <p class="meta"><a href="support.html">支援與常見問題</a>・<a href="#en">English</a></p>
+<nav class="platforms" aria-label="選擇手機"><a href="#zh">iPhone</a><a href="#android">Android</a></nav>
 
+<p class="lead">以下是 <strong>iPhone</strong> 版。Android 請看<a href="#android">下方的 Android 設定教學</a>。</p>
 <p class="lead">第一次使用要完成四個步驟，大約五分鐘，不需要電腦。之後每次使用只要打開 App 就可以傳送。</p>
 
 <ol class="toc">
@@ -120,6 +124,8 @@ h2{scroll-margin-top:16px}
 <article id="en" lang="en">
 <h1>Setup Guide</h1>
 <p class="meta"><a href="support.html">Support &amp; FAQ</a> · <a href="#zh">繁體中文</a></p>
+<nav class="platforms" aria-label="Choose your phone"><a href="#en">iPhone</a><a href="#android-en">Android</a></nav>
+<p class="lead">This is the <strong>iPhone</strong> guide. For Android, see <a href="#android-en">the Android setup guide</a> below.</p>
 
 <p class="lead">The first time, there are four steps. It takes about five minutes and no computer. After that, just open the app and teleport.</p>
 
@@ -184,6 +190,74 @@ h2{scroll-margin-top:16px}
 <div class="card"><h3>Some apps or games don't use the simulated location</h3><p>iOS marks simulated locations as “simulated by software”, and some apps and games reject them. This is system behavior and the app can't remove it.</p></div>
 <div class="card"><h3>Does simulated walking add steps?</h3><p>No. Your iPhone counts steps from real movement. The app only changes the location, so the Health app and apps or games that read steps won't change.</p></div>
 <div class="card"><h3>Still stuck</h3><p>In the setup screens, tap Need help? › Email Us; the email includes the step you're on. Or write to <a href="mailto:thlcg1995@gmail.com">thlcg1995@gmail.com</a> and tell us what the screen shows.</p></div>
+</article>
+<hr>
+
+<article id="android">
+<h1>Android 設定教學</h1>
+<p class="meta"><a href="#zh">iPhone 設定教學</a>・<a href="#android-en">English</a></p>
+<p class="lead">第一次使用「想去哪 GPS」時，需要開啟「開發人員選項」，再選「想去哪」作為模擬位置應用程式。設定約需 2 分鐘，只要做一次。開啟開發人員選項不會刪除資料，之後也可以關閉。</p>
+<div class="note">下方截圖來自三星 Galaxy A53（One UI 6.1），其他品牌的設定名稱和位置可能不同。</div>
+
+<h2 id="android-1">1. 打開開發人員選項</h2>
+<ol class="steps">
+<li>在「想去哪」的「打開開發人員選項」畫面，點下方按鈕開啟「關於手機」。使用三星手機時，接著點「軟體資訊」。若要手動前往，完整路徑是「設定」›「關於手機」›「軟體資訊」。若已經看到綠色的「已完成」，可直接點「下一步」。<figure class="wide"><img src="images/setup/android/step-01-developer-setup.png" alt="想去哪設定流程的第一步「打開開發人員選項」" loading="lazy"></figure></li>
+<li>在「軟體資訊」找到「版本號碼」，連點這一列 7 次。若系統要求，輸入手機的解鎖密碼，直到畫面提示開發者模式已啟用。<figure class="wide"><img src="images/setup/android/step-02-build-number.png" alt="三星「軟體資訊」頁面中要連點 7 次的「版本號碼」列" loading="lazy"></figure></li>
+<li>如果看到「不需要，開發者模式已啟用」，表示這支手機已經開啟開發者模式。回到「想去哪」，看到「已完成」後點「下一步」。<figure class="wide"><img src="images/setup/android/step-03-developer-mode-toast.png" alt="版本號碼與三星提示「不需要，開發者模式已啟用」" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="android-2">2. 選擇模擬位置應用程式</h2>
+<ol class="steps">
+<li>在「想去哪」的「選擇模擬位置應用程式」畫面，點「打開開發人員選項」。<figure class="tall"><img src="images/setup/android/step-04-mock-location-setup.png" alt="想去哪的設定畫面，下方有「打開開發人員選項」按鈕" loading="lazy"></figure></li>
+<li>如果按鈕沒有反應，手動開啟手機的「設定」。在三星手機上，滑到最底部，點「關於手機」下方的「開發人員選項」。也可以在「設定」搜尋「模擬位置」。<figure class="wide"><img src="images/setup/android/step-05-settings-developer-options.png" alt="三星「設定」底部，「開發人員選項」在「關於手機」正下方" loading="lazy"></figure></li>
+<li>在「開發人員選項」裡，找到名稱類似「選取模擬位置應用程式」的項目並點開。三星把它放在<strong>最底部的「位置」分類</strong>。名稱和位置依品牌可能不同，找不到時，在「設定」搜尋「模擬位置」。<figure class="wide"><img src="images/setup/android/step-06-select-mock-location-app.png" alt="三星「位置」分類中的「選取模擬位置應用程式」" loading="lazy"></figure></li>
+<li>在清單中點「想去哪」（套件名稱 com.tzuhsienli.wherever）。回到「想去哪」，看到「已完成」就可以繼續。<figure class="wide"><img src="images/setup/android/step-07-mock-location-picker.png" alt="模擬位置應用程式清單有「無」和「想去哪」兩個選項" loading="lazy"></figure></li>
+</ol>
+
+<h2 id="android-3">3. 允許定位與通知</h2>
+<ul>
+<li>出現<strong>定位</strong>權限提示時，請選「精確」。想去哪會用真實位置顯示你在哪裡、規劃路線起點，並在結束模擬時回到原處。位置只在手機上使用。</li>
+<li>允許<strong>通知</strong>後，模擬期間可以從常駐通知停止或繼續模擬，也可以回到真實位置。</li>
+</ul>
+
+<h2 id="android-4">常見問題</h2>
+<div class="card"><h3>找不到「開發人員選項」？</h3><p>先確認已完成第 1 步，再重新開啟「設定」。三星的「開發人員選項」在最底部，「關於手機」的下一列。</p></div>
+<div class="card"><h3>模擬走路會增加步數嗎？</h3><p>不會。手機根據實際動作計算步數，Google Fit、三星健康等 App 的步數不會因模擬走路而增加。</p></div>
+<div class="card"><h3>還是卡住？</h3><p>在「想去哪」的設定畫面點「遇到問題？」。選「圖文設定教學」查看設定步驟，選「支援與常見問題」查詢解答，或選「寄信給我們」。郵件會自動帶入目前的設定步驟和手機型號。也可以直接寄信到 <a href="mailto:thlcg1995@gmail.com">thlcg1995@gmail.com</a>。</p></div>
+<figure class="tall"><img src="images/setup/android/step-08-setup-help.png" alt="「遇到問題？」對話框列出「圖文設定教學」、「支援與常見問題」和「寄信給我們」" loading="lazy"></figure>
+
+<section id="android-en" lang="en">
+<h1>Android Setup Guide</h1>
+<p class="meta"><a href="#en">iPhone setup guide</a> · <a href="#android">繁體中文</a></p>
+<p class="lead">The first time you use Wherever GPS, turn on Developer options and choose Wherever as your mock location app. Setup takes about two minutes and you only need to do it once. Turning on Developer options won’t erase your data, and you can turn it off later.</p>
+<div class="note">The screenshots show a Samsung Galaxy A53 running One UI 6.1 in Traditional Chinese. Menu names and locations can vary by brand.</div>
+
+<h2>1. Turn on Developer options</h2>
+<ol class="steps">
+<li>On the <strong>Turn on Developer options</strong> screen in Wherever, tap the button to open <strong>About phone</strong>. On Samsung, tap <strong>Software information</strong> next. To get there manually, go to <strong>Settings › About phone › Software information</strong>. If the app already shows a green <strong>Done</strong> checkmark, tap <strong>Next</strong>.</li>
+<li>In <strong>Software information</strong>, tap the <strong>Build number</strong> row seven times. Enter your screen lock PIN or password if prompted. A message will confirm that Developer mode is on.</li>
+<li>If the message says Developer mode is already on, you can continue. Return to Wherever and tap <strong>Next</strong> when you see <strong>Done</strong>.</li>
+</ol>
+
+<h2>2. Select mock location app</h2>
+<ol class="steps">
+<li>On the <strong>Select mock location app</strong> screen in Wherever, tap <strong>Open Developer options</strong>.</li>
+<li>If the button does nothing, open your phone’s <strong>Settings</strong>. On Samsung, scroll to the bottom and tap <strong>Developer options</strong>, just below <strong>About phone</strong>. You can also search Settings for “mock location”.</li>
+<li>Look for an item named something like <strong>Select mock location app</strong> and tap it. On Samsung, it’s in the <strong>Location</strong> group at the <strong>very bottom</strong> of Developer options. The name and location can vary by brand. If you can’t find it, search Settings for “mock location”.</li>
+<li>Choose <strong>Wherever</strong> (shown as 想去哪 in the screenshots, with the package name com.tzuhsienli.wherever). Return to Wherever. When you see <strong>Done</strong>, you can continue.</li>
+</ol>
+
+<h2>3. Allow location and notifications</h2>
+<ul>
+<li>When asked for <strong>location</strong> access, choose <strong>Precise</strong>. Wherever uses your real location to show where you are, start routes there and return you there when the simulation ends. Your location stays on your phone.</li>
+<li>Allow <strong>notifications</strong>. During a simulation, you can use the ongoing notification to stop, continue or return to your real location.</li>
+</ul>
+
+<h2>FAQ</h2>
+<div class="card"><h3>Can’t find Developer options?</h3><p>Complete step 1, then reopen Settings. On Samsung, Developer options is at the bottom, just below About phone.</p></div>
+<div class="card"><h3>Does simulated walking add steps?</h3><p>No. Your phone counts steps from physical movement. Simulated walking won’t add steps in Google Fit, Samsung Health or other step-counting apps.</p></div>
+<div class="card"><h3>Still stuck?</h3><p>Tap <strong>Having trouble?</strong> in Wherever’s setup. Tap <strong>Illustrated setup guide</strong> for the walkthrough, <strong>Support &amp; FAQ</strong> for help, or <strong>Email us</strong> to get in touch. The email includes your current setup step and phone model. Or write to <a href="mailto:thlcg1995@gmail.com">thlcg1995@gmail.com</a>.</p></div>
+</section>
 </article>
 </main>
 <footer class="wrap">© 2026 想去哪 GPS · <a href="privacy.html">隱私權政策 Privacy</a> · <a href="terms.html">使用條款 Terms</a> · <a href="support.html">支援 Support</a></footer>
