@@ -14,6 +14,7 @@
 .steps>li::before{content:counter(step);position:absolute;left:0;top:.05em;width:1.6em;height:1.6em;border-radius:50%;background:var(--accent,#4fc3a1);color:#000;font-weight:700;font-size:.85em;display:flex;align-items:center;justify-content:center}
 .shots{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0 8px}
 .shots figure{margin:0;flex:0 1 220px}
+.shots figure.w{flex:0 1 300px}
 .shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
 .shots figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 .toc{columns:2;column-gap:28px}
@@ -67,13 +68,15 @@ h2{scroll-margin-top:16px}
 <ol class="steps">
 <li>在 App 按「開始配對」，詢問時允許「區域網路」和「位置」權限。</li>
 <li>允許通知，這樣 6 位數代碼會以橫幅顯示在「設定」上方，不用切回 App 看。</li>
-<li>打開「設定」› 隱私權與安全性 › 開發者模式，在頁面下方點「Wherever」，再點「配對」。iOS 可能把它列在「其他裝置」底下，旁邊會有轉圈的符號，稍等幾秒就會出現。</li>
+<li>打開「設定」› 隱私權與安全性 › 開發者模式，在頁面下方的「其他裝置」點「Pair with Wherever」（iOS 會用英文顯示），再點「配對」。旁邊會有轉圈的符號，稍等幾秒就會出現。</li>
 <li>第一個提示輸入你的<strong>解鎖密碼</strong>。</li>
 <li>第二個提示輸入 App 顯示的 <strong>6 位數代碼</strong>。</li>
 <li>回到 App，看到「已配對」就完成了。</li>
 </ol>
 <div class="shots">
 <figure><img src="images/setup/zh-pair-start.png" alt="App 的配對畫面與開始配對按鈕" loading="lazy"><figcaption>在 App 按「開始配對」</figcaption></figure>
+<figure class="w"><img src="images/setup/zh-pair-settings.png" alt="開發者模式頁面下方「其他裝置」中的 Pair with Wherever" loading="lazy"><figcaption>在「其他裝置」點「Pair with Wherever」</figcaption></figure>
+<figure class="w"><img src="images/setup/zh-pair-confirm.png" alt="要與「Wherever」配對嗎？的確認視窗" loading="lazy"><figcaption>點「配對」，接著輸入解鎖密碼和 6 位數代碼</figcaption></figure>
 </div>
 
 <h2 id="zh-3">3. 安裝並連接 LocalDevVPN</h2>
@@ -111,7 +114,7 @@ h2{scroll-margin-top:16px}
 </div>
 
 <h2 id="zh-6">6. 卡住了怎麼辦</h2>
-<div class="card"><h3>開發者模式裡找不到「Wherever」</h3><p>請先在 App 按「開始配對」，並讓 App 停在等待的畫面，再去「設定」找，它會出現在開發者模式頁面的下方，可能要等幾秒。如果「Wherever」不見了，回 App 重新開始配對，再重新打開開發者模式頁面。</p></div>
+<div class="card"><h3>開發者模式裡找不到「Pair with Wherever」</h3><p>請先在 App 按「開始配對」，並讓 App 停在等待的畫面，再去「設定」找，它會出現在開發者模式頁面的下方，可能要等幾秒。如果「Wherever」不見了，回 App 重新開始配對，再重新打開開發者模式頁面。</p></div>
 <div class="card"><h3>按了傳送卻顯示「已中斷」或連不上</h3><p>確認 LocalDevVPN 是開著的，並在連線的那一下關閉行動數據。用自動切換捷徑的話，App 會幫你處理。</p></div>
 <div class="card"><h3>代碼沒有出現</h3><p>請允許 App 的通知，代碼會以橫幅出現在「設定」上方；也可以切回 App 查看代碼，再回「設定」輸入。</p></div>
 <div class="card"><h3>有些 App 或遊戲讀不到模擬的位置</h3><p>iOS 會替模擬的位置加上「由軟體模擬」的標記，部分 App 和遊戲會因此拒絕使用。這是系統行為，App 無法移除。</p></div>
@@ -154,7 +157,7 @@ h2{scroll-margin-top:16px}
 <ol class="steps">
 <li>In the app, tap Start Pairing and allow Local Network and Location when asked.</li>
 <li>Allow notifications so the 6-digit code shows as a banner on top of Settings.</li>
-<li>Open Settings › Privacy &amp; Security › Developer Mode. Near the bottom of that page, tap “Wherever”, then Pair. iOS may list it under Other Devices with a spinner next to it; give it a few seconds.</li>
+<li>Open Settings › Privacy &amp; Security › Developer Mode. Under Other Devices near the bottom of that page, tap “Pair with Wherever”, then Pair. A spinner shows while iOS looks; give it a few seconds.</li>
 <li>At the first prompt, enter your <strong>passcode</strong>.</li>
 <li>At the second prompt, enter the <strong>6-digit code</strong> shown by the app.</li>
 <li>Back in the app, you'll see Paired.</li>
@@ -184,7 +187,7 @@ h2{scroll-margin-top:16px}
 <p>To see what each button on the map does, open Settings › Tutorial in the app.</p>
 
 <h2 id="en-6">6. If you get stuck</h2>
-<div class="card"><h3>I can't find “Wherever” in Developer Mode</h3><p>Tap Start Pairing in the app first and leave it waiting, then look near the bottom of the Developer Mode page; it can take a few seconds to appear. If “Wherever” disappears, start pairing again in the app and reopen the Developer Mode page.</p></div>
+<div class="card"><h3>I can't find “Pair with Wherever” in Developer Mode</h3><p>Tap Start Pairing in the app first and leave it waiting, then look near the bottom of the Developer Mode page; it can take a few seconds to appear. If “Wherever” disappears, start pairing again in the app and reopen the Developer Mode page.</p></div>
 <div class="card"><h3>Teleport says Disconnected or can't connect</h3><p>Make sure LocalDevVPN is on, and turn off Cellular Data at the moment of connecting. With the Auto Switch shortcut, the app does this for you.</p></div>
 <div class="card"><h3>The code doesn't appear</h3><p>Allow notifications so the code shows as a banner on top of Settings, or switch back to the app to read it.</p></div>
 <div class="card"><h3>Some apps or games don't use the simulated location</h3><p>iOS marks simulated locations as “simulated by software”, and some apps and games reject them. This is system behavior and the app can't remove it.</p></div>
