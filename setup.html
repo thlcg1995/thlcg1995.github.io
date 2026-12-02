@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="想去哪 GPS（Wherever GPS）設定教學：開發者模式、配對、LocalDevVPN、行動數據，一步一步完成。Setup guide.">
+<title>設定教學｜想去哪 GPS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Page-only styles: style.css is shared with other apps' pages. */
+.steps{counter-reset:step;padding:0;list-style:none}
+.steps>li{counter-increment:step;position:relative;padding-left:2.4em;margin:0 0 14px}
+.steps>li::before{content:counter(step);position:absolute;left:0;top:.05em;width:1.6em;height:1.6em;border-radius:50%;background:var(--accent,#4fc3a1);color:#000;font-weight:700;font-size:.85em;display:flex;align-items:center;justify-content:center}
+.shots{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0 8px}
+.shots figure{margin:0;flex:0 1 220px}
+.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shots figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+.toc{columns:2;column-gap:28px}
+.note{background:var(--card);border-radius:14px;padding:14px 18px;margin:14px 0;color:var(--muted)}
+h2{scroll-margin-top:16px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="index.html"><span>◎</span> 想去哪 GPS</a>
+  <nav><a href="index.html">首頁</a><a href="privacy.html">隱私權政策</a><a href="terms.html">使用條款</a><a href="support.html" aria-current="page">支援</a></nav>
+</header>
+<main class="wrap">
+<article id="zh">
+<h1>設定教學</h1>
+<p class="meta"><a href="support.html">支援與常見問題</a>・<a href="#en">English</a></p>
+
+<p class="lead">第一次使用要完成四個步驟，大約五分鐘，不需要電腦。之後每次使用只要打開 App 就可以傳送。</p>
+
+<ol class="toc">
+<li><a href="#zh-1">打開開發者模式</a></li>
+<li><a href="#zh-2">配對這支 iPhone</a></li>
+<li><a href="#zh-3">安裝並連接 LocalDevVPN</a></li>
+<li><a href="#zh-4">設定行動數據</a></li>
+<li><a href="#zh-5">開始傳送</a></li>
+<li><a href="#zh-6">卡住了怎麼辦</a></li>
+</ol>
+
+<div class="note"><strong>需要準備：</strong>iOS 27 以上的 iPhone，以及網路連線（Wi‑Fi 或行動網路都可以）。</div>
+
+<h2 id="zh-1">1. 打開開發者模式</h2>
+<p>App 要透過 iPhone 內建的「開發者模式」才能設定定位。這是 Apple 提供的功能，打開不會刪除資料，之後也可以再關掉。</p>
+<ol class="steps">
+<li>打開 iPhone 的「設定」› 隱私權與安全性，往下拉到「安全性」區塊。</li>
+<li>點「開發者模式」，把開關打開。</li>
+<li>選「重新開機」。開機後跳出提示時選「開啟」，再輸入解鎖密碼。</li>
+<li>回到想去哪 GPS，按「已經打開了，下一步」。</li>
+</ol>
+<div class="shots">
+<figure><img src="images/setup/zh-devmode-app.png" alt="App 裡打開開發者模式的步驟畫面" loading="lazy"><figcaption>App 裡的這一步</figcaption></figure>
+<figure><img src="images/setup/zh-devmode-toggle.png" alt="設定 › 隱私權與安全性最下方的開發者模式開關" loading="lazy"><figcaption>「安全性」區塊裡的「開發者模式」</figcaption></figure>
+<figure><img src="images/setup/zh-devmode-page.png" alt="開發者模式頁面，開關已打開" loading="lazy"><figcaption>把開關打開，依提示重新開機</figcaption></figure>
+</div>
+
+<h2 id="zh-2">2. 配對這支 iPhone</h2>
+<p>這一步讓 App 和 iPhone 的開發者服務建立信任，只需要做一次。過程中會在 App 和「設定」之間切換兩次，請不要強制關閉 App。</p>
+<ol class="steps">
+<li>在 App 按「開始配對」，詢問時允許「區域網路」和「位置」權限。</li>
+<li>允許通知，這樣 6 位數代碼會以橫幅顯示在「設定」上方，不用切回 App 看。</li>
+<li>打開「設定」› 隱私權與安全性 › 開發者模式，在頁面下方點「Wherever」，再點「配對」。iOS 可能把它列在「其他裝置」底下，旁邊會有轉圈的符號，稍等幾秒就會出現。</li>
+<li>第一個提示輸入你的<strong>解鎖密碼</strong>。</li>
+<li>第二個提示輸入 App 顯示的 <strong>6 位數代碼</strong>。</li>
+<li>回到 App，看到「已配對」就完成了。</li>
+</ol>
+<div class="shots">
+<figure><img src="images/setup/zh-pair-start.png" alt="App 的配對畫面與開始配對按鈕" loading="lazy"><figcaption>在 App 按「開始配對」</figcaption></figure>
+</div>
+
+<h2 id="zh-3">3. 安裝並連接 LocalDevVPN</h2>
+<p>LocalDevVPN 是免費的 App，會在 iPhone 上建立一條私人通道，讓想去哪 GPS 和 iPhone 的定位系統溝通。資料不會經過網路傳出去。</p>
+<ol class="steps">
+<li>在 App 按「取得 LocalDevVPN」，從 App Store 安裝。</li>
+<li>打開 LocalDevVPN 並開啟 VPN，預設的 IP 不用更改。第一次會詢問是否允許加入 VPN 設定，選「允許」。</li>
+<li>回到想去哪 GPS，按「已連線，繼續」。</li>
+</ol>
+<div class="shots">
+<figure><img src="images/setup/zh-vpn-app.png" alt="App 的 LocalDevVPN 步驟畫面" loading="lazy"><figcaption>App 裡的 LocalDevVPN 步驟</figcaption></figure>
+<figure><img src="images/setup/zh-vpn-on.png" alt="LocalDevVPN 已連線的畫面" loading="lazy"><figcaption>LocalDevVPN 已連線</figcaption></figure>
+</div>
+
+<h2 id="zh-4">4. 設定行動數據</h2>
+<p>iPhone 開著行動數據時，App 沒辦法建立連線。只有<strong>連線的那一下</strong>需要關閉，連上之後就可以再打開，定位會維持不變。Wi‑Fi 開或關都可以。</p>
+<ul>
+<li><strong>自動切換（建議）：</strong>按「加入自動切換捷徑」。之後需要連線時，App 會自動關閉行動數據、連線、再打開行動數據，然後回到 App。</li>
+<li><strong>自己手動關：</strong>傳送前到 設定 › 行動服務，把行動數據關掉，傳送成功後再打開。</li>
+</ul>
+<div class="shots">
+<figure><img src="images/setup/zh-cellular.png" alt="App 的行動數據設定步驟" loading="lazy"><figcaption>選擇自動切換或手動</figcaption></figure>
+</div>
+
+<h2 id="zh-5">5. 開始傳送</h2>
+<ol class="steps">
+<li>在地圖上點一個位置，或在上方搜尋地點、貼上座標或 Google／Apple 地圖連結。</li>
+<li>按「傳送」。狀態變成「模擬中」，其他 App 看到的就是新的位置。</li>
+<li>要回到真實位置，在模擬中的卡片按「回到真實位置」。</li>
+</ol>
+<p>想看主畫面每個按鈕的用途，可以在 App 的 設定 › 使用教學 重看一次導覽。</p>
+<div class="shots">
+<figure><img src="images/setup/zh-map-pin.jpg" alt="在地圖上選好位置後的傳送卡片" loading="lazy"><figcaption>點地圖選位置，按「傳送」</figcaption></figure>
+<figure><img src="images/setup/zh-map-active.jpg" alt="模擬中的狀態與回到真實位置按鈕" loading="lazy"><figcaption>模擬中，可以隨時回到真實位置</figcaption></figure>
+</div>
+
+<h2 id="zh-6">6. 卡住了怎麼辦</h2>
+<div class="card"><h3>開發者模式裡找不到「Wherever」</h3><p>請先在 App 按「開始配對」，並讓 App 停在等待的畫面，再去「設定」找，它會出現在開發者模式頁面的下方，可能要等幾秒。如果「Wherever」不見了，回 App 重新開始配對，再重新打開開發者模式頁面。</p></div>
+<div class="card"><h3>按了傳送卻顯示「已中斷」或連不上</h3><p>確認 LocalDevVPN 是開著的，並在連線的那一下關閉行動數據。用自動切換捷徑的話，App 會幫你處理。</p></div>
+<div class="card"><h3>代碼沒有出現</h3><p>請允許 App 的通知，代碼會以橫幅出現在「設定」上方；也可以切回 App 查看代碼，再回「設定」輸入。</p></div>
+<div class="card"><h3>有些 App 或遊戲讀不到模擬的位置</h3><p>iOS 會替模擬的位置加上「由軟體模擬」的標記，部分 App 和遊戲會因此拒絕使用。這是系統行為，App 無法移除。</p></div>
+<div class="card"><h3>模擬走路會增加步數嗎？</h3><p>不會。步數是 iPhone 依照實際的移動和晃動計算的，App 只改變位置，所以「健康」App 和讀取步數的 App 或遊戲都不會增加步數。</p></div>
+<div class="card"><h3>還是不行</h3><p>在 App 設定流程下方按「遇到問題？」›「寄信給我們」，信裡會自動帶上你卡在哪一步。也可以直接寄信到 <a href="mailto:thlcg1995@gmail.com">thlcg1995@gmail.com</a>，告訴我們畫面上顯示什麼。</p></div>
+</article>
+
+<hr>
+
+<article id="en" lang="en">
+<h1>Setup Guide</h1>
+<p class="meta"><a href="support.html">Support &amp; FAQ</a> · <a href="#zh">繁體中文</a></p>
+
+<p class="lead">The first time, there are four steps. It takes about five minutes and no computer. After that, just open the app and teleport.</p>
+
+<ol class="toc">
+<li><a href="#en-1">Turn on Developer Mode</a></li>
+<li><a href="#en-2">Pair this iPhone</a></li>
+<li><a href="#en-3">Install and connect LocalDevVPN</a></li>
+<li><a href="#en-4">Set up Cellular Data</a></li>
+<li><a href="#en-5">Start teleporting</a></li>
+<li><a href="#en-6">If you get stuck</a></li>
+</ol>
+
+<div class="note"><strong>You need:</strong> an iPhone on iOS 27 or later and an internet connection (Wi‑Fi or cellular).</div>
+
+<h2 id="en-1">1. Turn on Developer Mode</h2>
+<p>The app sets your location through Developer Mode, a feature built into iOS by Apple. Turning it on doesn't erase anything, and you can turn it off again later.</p>
+<ol class="steps">
+<li>Open the iPhone Settings app › Privacy &amp; Security and scroll down to the Security section.</li>
+<li>Tap Developer Mode and turn it on.</li>
+<li>Choose Restart. After the restart, choose Turn On when asked, then enter your passcode.</li>
+<li>Go back to Wherever GPS and tap “It’s On, Next”.</li>
+</ol>
+
+<h2 id="en-2">2. Pair this iPhone</h2>
+<p>This lets the app talk to the iPhone's developer services. You only do it once. You'll switch between the app and Settings twice; please don't force-quit the app.</p>
+<ol class="steps">
+<li>In the app, tap Start Pairing and allow Local Network and Location when asked.</li>
+<li>Allow notifications so the 6-digit code shows as a banner on top of Settings.</li>
+<li>Open Settings › Privacy &amp; Security › Developer Mode. Near the bottom of that page, tap “Wherever”, then Pair. iOS may list it under Other Devices with a spinner next to it; give it a few seconds.</li>
+<li>At the first prompt, enter your <strong>passcode</strong>.</li>
+<li>At the second prompt, enter the <strong>6-digit code</strong> shown by the app.</li>
+<li>Back in the app, you'll see Paired.</li>
+</ol>
+
+<h2 id="en-3">3. Install and connect LocalDevVPN</h2>
+<p>LocalDevVPN is a free app that opens a private tunnel on your iPhone so Wherever GPS can reach the iPhone's location system. Nothing is sent over the internet.</p>
+<ol class="steps">
+<li>In the app, tap Get LocalDevVPN and install it from the App Store.</li>
+<li>Open LocalDevVPN and turn on the VPN; leave the default IP as is. The first time, allow it to add VPN configurations.</li>
+<li>Go back to Wherever GPS and tap “Connected, Continue”.</li>
+</ol>
+
+<h2 id="en-4">4. Set up Cellular Data</h2>
+<p>While Cellular Data is on, the app can't open its connection. It only needs to be off <strong>at the moment of connecting</strong>; turn it back on afterwards and the location stays. Wi‑Fi can be on or off.</p>
+<ul>
+<li><strong>Auto Switch (recommended):</strong> tap Add the Auto Switch Shortcut. When a connection is needed, the app turns Cellular Data off, connects, turns it back on and returns.</li>
+<li><strong>Manual:</strong> before teleporting, turn off Cellular Data in Settings › Cellular, and turn it back on once it works.</li>
+</ul>
+
+<h2 id="en-5">5. Start teleporting</h2>
+<ol class="steps">
+<li>Tap a spot on the map, or search for a place, paste coordinates, or paste a Google Maps or Apple Maps link.</li>
+<li>Tap Teleport. The status changes to Simulating, and other apps now see the new location.</li>
+<li>To go back, tap Back to Real Location on the card.</li>
+</ol>
+<p>To see what each button on the map does, open Settings › Tutorial in the app.</p>
+
+<h2 id="en-6">6. If you get stuck</h2>
+<div class="card"><h3>I can't find “Wherever” in Developer Mode</h3><p>Tap Start Pairing in the app first and leave it waiting, then look near the bottom of the Developer Mode page; it can take a few seconds to appear. If “Wherever” disappears, start pairing again in the app and reopen the Developer Mode page.</p></div>
+<div class="card"><h3>Teleport says Disconnected or can't connect</h3><p>Make sure LocalDevVPN is on, and turn off Cellular Data at the moment of connecting. With the Auto Switch shortcut, the app does this for you.</p></div>
+<div class="card"><h3>The code doesn't appear</h3><p>Allow notifications so the code shows as a banner on top of Settings, or switch back to the app to read it.</p></div>
+<div class="card"><h3>Some apps or games don't use the simulated location</h3><p>iOS marks simulated locations as “simulated by software”, and some apps and games reject them. This is system behavior and the app can't remove it.</p></div>
+<div class="card"><h3>Does simulated walking add steps?</h3><p>No. Your iPhone counts steps from real movement. The app only changes the location, so the Health app and apps or games that read steps won't change.</p></div>
+<div class="card"><h3>Still stuck</h3><p>In the setup screens, tap Need help? › Email Us; the email includes the step you're on. Or write to <a href="mailto:thlcg1995@gmail.com">thlcg1995@gmail.com</a> and tell us what the screen shows.</p></div>
+</article>
+</main>
+<footer class="wrap">© 2026 想去哪 GPS · <a href="privacy.html">隱私權政策 Privacy</a> · <a href="terms.html">使用條款 Terms</a> · <a href="support.html">支援 Support</a></footer>
+</body>
+</html>
