@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="TestMate 隱私權政策。Privacy Policy in Chinese and English.">
+<title>隱私權政策｜TestMate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="index.html">TestMate</a>
+  <nav><a href="index.html">首頁</a><a href="privacy.html" aria-current="page">隱私權政策</a><a href="terms.html">使用條款</a><a href="support.html">支援</a></nav>
+</header>
+<main class="wrap">
+<article id="zh">
+<h1>隱私權政策</h1>
+<p class="meta">最後更新：2026 年 12 月 6 日・<a href="#en">English</a></p>
+
+<div class="summary">
+<p><strong>重點：</strong>TestMate 讓開發者互相測試彼此 App 的封閉測試。為了確認「每天有沒有測」，我們只量測<strong>平台指派給你測試的 App</strong> 每天在前景的秒數，不讀取、不上傳你其他 App 的使用紀錄。我們不賣資料、沒有廣告，也不使用第三方分析或追蹤工具。</p>
+</div>
+
+<p>本政策說明 TestMate（以下稱「本 App」，由本 App 開發者提供，以下稱「我們」）收集哪些資料、為什麼收集、存在哪裡、保存多久，以及你可以怎麼刪除。</p>
+
+<h2>1. 我們收集的資料</h2>
+<table>
+<tr><th>資料</th><th>用途</th></tr>
+<tr><td>Google 帳號登入識別碼（由 Firebase Authentication 產生），以及 Google 提供給登入服務的電子郵件地址</td><td>建立與識別你的帳號。我們不會把你的電子郵件顯示給其他使用者。</td></tr>
+<tr><td>你的時區</td><td>判斷你的「每一天」從何時開始，計算每日測試。</td></tr>
+<tr><td>你登記的 App：名稱、套件名稱、Google Play 測試連結，以及你自願提供的測試帳號或通關碼</td><td>讓平台派測試者給你的 App。測試帳號只給正在測試該 App 的測試者看。</td></tr>
+<tr><td>指派給你測試的每個 App，每天在前景的總秒數</td><td>確認你當天有沒有完成測試（滿 30 秒）。只上傳每天的總秒數，不上傳使用時段或其他細節。</td></tr>
+<tr><td>加入、退出測試的時間，以及標記「Google Play 還沒生效」的日子</td><td>計算 Google 要求的連續測試天數、補人與放鳥紀錄。</td></tr>
+<tr><td>你送出的問題回報與意見</td><td>轉給該 App 的開發者。開發者看到的是「測試者 1、測試者 2」這樣的編號，不是你的身分。</td></tr>
+<tr><td>推播通知用的裝置代碼（Firebase Cloud Messaging）</td><td>傳送每日測試提醒與「新測試者加入」通知。</td></tr>
+<tr><td>放鳥紀錄（中途退出或連續多天沒測的次數）</td><td>執行使用條款中的押金與停用規則。</td></tr>
+</table>
+
+<h2>2. 使用情況存取權（PACKAGE_USAGE_STATS）</h2>
+<p>你同意後，本 App 會讀取「指派給你測試的 App」進入與離開前景的時間，用來計算當天的秒數。Android 14 及更早版本的系統只提供整台裝置的使用事件，其他 App 的事件會在手機上立即捨棄，不會儲存，也不會上傳。你可以隨時在系統設定中關閉這項權限，關閉後本 App 無法確認你的測試天數。</p>
+
+<h2>3. 其他權限</h2>
+<ul>
+<li><strong>顯示在其他應用程式上層</strong>：測試時在畫面上顯示一個小碼錶，告訴你今天的 30 秒是否完成，滿 30 秒後可自動開啟下一個要測的 App。碼錶不讀取畫面內容。</li>
+<li><strong>前景服務</strong>：碼錶顯示期間需要一個常駐通知。</li>
+<li><strong>通知</strong>：每日提醒、漏測警告與新測試者通知。</li>
+<li><strong>網路</strong>：與我們的伺服器（Google Firebase）同步。</li>
+<li><strong>查詢已安裝的 App</strong>：只用來判斷指派的 App 是否已安裝、開啟它，以及登記 App 時讓你從清單中選擇。</li>
+</ul>
+
+<h2>4. 誰看得到你的資料</h2>
+<ul>
+<li><strong>你測試的 App 的開發者</strong>：看到你以編號顯示的每日測試狀態、連續天數、回報與意見，看不到你的帳號、電子郵件或時區。</li>
+<li><strong>其他測試者</strong>：看不到你的任何資料。</li>
+<li><strong>Google Play 與 Google 群組</strong>：要成為某個 App 的封閉測試者，你需要加入我們的 Google 群組，並在 Google Play 加入該測試。這兩件事由 Google 處理，適用 Google 隱私權政策；群組成員的電子郵件地址可能被群組管理員（我們）看到。</li>
+<li><strong>服務供應商</strong>：資料存放在 Google Firebase（Authentication、Cloud Firestore、Cloud Functions、Cloud Messaging）的伺服器，位於美國。Google 依其資料處理條款代我們處理資料。</li>
+</ul>
+<p>我們不出售、不出租你的資料，也不提供給廣告商。</p>
+
+<h2>5. 保存期間與刪除</h2>
+<p>帳號存在期間，我們保存上述資料。你可以隨時在 App 的「設定 › 刪除帳號」刪除帳號，或依<a href="delete-account.html">帳號刪除說明</a>寄信申請。刪除後：</p>
+<ul>
+<li>你的時區、推播代碼、測試帳號資料、回報與意見會立即刪除，登入帳號也會一併刪除。</li>
+<li>你登記的 App 立即結束測試；你退出正在測的 App。</li>
+<li>其他使用者的測試紀錄需要的部分（例如「某位測試者在某段時間測過某個 App」）會保留，但只以無法辨識身分的隨機代碼存放，用來維持他們的測試天數正確。</li>
+</ul>
+
+<h2>6. 安全</h2>
+<p>資料以加密連線傳輸。所有規則與紀錄都由伺服器計算，App 無法直接修改測試天數或名額。</p>
+
+<h2>7. 兒童</h2>
+<p>本 App 供已滿 18 歲的 App 開發者使用，不以兒童為對象，也不會在知情下收集兒童資料。</p>
+
+<h2>8. 政策變更</h2>
+<p>政策有重大變更時，我們會更新本頁日期，並在 App 內通知。</p>
+
+<h2>9. 聯絡我們</h2>
+<p>TestMate 開發者・<a href="mailto:thlcg1995@gmail.com">thlcg1995@gmail.com</a></p>
+</article>
+
+<hr>
+
+<article id="en" lang="en">
+<h1>Privacy Policy</h1>
+<p class="meta">Last updated: December 6, 2026・<a href="#zh">中文</a></p>
+
+<div class="summary">
+<p><strong>In short:</strong> TestMate lets developers test each other's apps in Google Play closed tests. To confirm that you tested each day, we measure only the daily foreground time of <strong>the apps we assign you to test</strong>; we never read or upload your use of other apps. We do not sell data, show ads, or use third-party analytics or tracking.</p>
+</div>
+
+<p>This policy explains what TestMate ("the app", provided by its developer, "we") collects, why, where it is stored, how long it is kept and how you can delete it.</p>
+
+<h2>1. Data we collect</h2>
+<table>
+<tr><th>Data</th><th>Purpose</th></tr>
+<tr><td>Your sign-in identifier (created by Firebase Authentication with your Google account) and the email address Google provides to the sign-in service</td><td>To create and identify your account. We never show your email to other users.</td></tr>
+<tr><td>Your time zone</td><td>To know when your day starts for daily testing.</td></tr>
+<tr><td>Apps you register: name, package name, Google Play testing link, and any test login or passcode you choose to provide</td><td>To send testers to your apps. Test logins are shown only to testers currently testing that app.</td></tr>
+<tr><td>For each app assigned to you, its total foreground seconds per day</td><td>To confirm you completed the day's test (30 seconds). Only daily totals are uploaded, not times of use or other details.</td></tr>
+<tr><td>When you joined or left a test, and days marked "not available on Google Play yet"</td><td>To count Google's consecutive testing days, send backups, and keep the abandonment record.</td></tr>
+<tr><td>Problem reports and feedback you send</td><td>Passed to that app's developer, who sees "Tester 1, Tester 2", not who you are.</td></tr>
+<tr><td>A push token (Firebase Cloud Messaging)</td><td>For daily reminders and "new testers joined" notifications.</td></tr>
+<tr><td>Your abandonment record (tests left early or missed for several days)</td><td>To apply the deposit and suspension rules in the Terms.</td></tr>
+</table>
+
+<h2>2. Usage access (PACKAGE_USAGE_STATS)</h2>
+<p>With your permission, the app reads when the apps assigned to you enter and leave the foreground, to count that day's seconds. On Android 14 and earlier the system only offers one usage-event stream for the whole device; other apps' events are discarded on the device immediately and never stored or uploaded. You can turn this permission off in system settings at any time; the app then cannot confirm your testing days.</p>
+
+<h2>3. Other permissions</h2>
+<ul>
+<li><strong>Display over other apps</strong>: a small stopwatch shows whether today's 30 seconds are done and can open the next app to test. It does not read the screen.</li>
+<li><strong>Foreground service</strong>: required to show the stopwatch, with an ongoing notification.</li>
+<li><strong>Notifications</strong>: daily reminders, missed-day warnings and new-tester notices.</li>
+<li><strong>Internet</strong>: to sync with our servers (Google Firebase).</li>
+<li><strong>Installed apps query</strong>: only to check whether an assigned app is installed, open it, and let you pick your app when registering.</li>
+</ul>
+
+<h2>4. Who can see your data</h2>
+<ul>
+<li><strong>Developers of apps you test</strong> see your daily status, streak, reports and feedback under a number, not your account, email or time zone.</li>
+<li><strong>Other testers</strong> see none of your data.</li>
+<li><strong>Google Play and Google Groups</strong>: to be a closed tester you join our Google Group and opt in on Google Play. Google handles both under its own privacy policy; group members' email addresses may be visible to the group managers (us).</li>
+<li><strong>Service providers</strong>: data is stored on Google Firebase (Authentication, Cloud Firestore, Cloud Functions, Cloud Messaging) servers in the United States, processed by Google on our behalf under its data processing terms.</li>
+</ul>
+<p>We do not sell or rent your data or share it with advertisers.</p>
+
+<h2>5. Retention and deletion</h2>
+<p>We keep the data above while your account exists. You can delete your account at any time in the app under Settings › Delete account, or by email as described on the <a href="delete-account.html">account deletion page</a>. After deletion:</p>
+<ul>
+<li>Your time zone, push tokens, test logins, reports and feedback are deleted at once, together with your sign-in account.</li>
+<li>Your registered apps stop testing; you leave the tests you were in.</li>
+<li>What other users' testing records need (for example, that a tester tested an app during a period) is kept only under a random code that does not identify you, so their testing days stay correct.</li>
+</ul>
+
+<h2>6. Security</h2>
+<p>Data is sent over encrypted connections. All rules and records are computed on the server; the app cannot change testing days or tester counts directly.</p>
+
+<h2>7. Children</h2>
+<p>The app is for app developers aged 18 or older. It is not directed to children and we do not knowingly collect children's data.</p>
+
+<h2>8. Changes</h2>
+<p>If this policy changes materially, we will update the date above and let you know in the app.</p>
+
+<h2>9. Contact</h2>
+<p>TestMate developer・<a href="mailto:thlcg1995@gmail.com">thlcg1995@gmail.com</a></p>
+</article>
+</main>
+<footer class="wrap">© 2026 TestMate</footer>
+</body>
+</html>
