@@ -22,6 +22,7 @@
 .steps>li figure{margin:10px 0 4px}.wide img{max-width:450px;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}.tall img{max-width:240px;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
 .note{background:var(--card);border-radius:14px;padding:14px 18px;margin:14px 0;color:var(--muted)}
 h2{scroll-margin-top:16px}
+button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profile[hidden]{display:none}.share-status{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -89,17 +90,21 @@ h2{scroll-margin-top:16px}
 </div>
 
 <h2 id="zh-3">3. 安裝並連接通道 App</h2>
-<p>想去哪 GPS 需要另一個 App 在 iPhone 上建立一條私人通道，才能和 iPhone 的定位系統溝通。這條通道只處理手機內部的連線，不會改變你平常的上網方式。</p>
+<p>想去哪 GPS 需要另一個 App 在 iPhone 上建立一條私人通道，才能和 iPhone 的定位系統溝通。</p>
 <p><strong>新用戶：用免費的 Clash。</strong>LocalDevVPN 目前無法從 App Store 下載，所以請改用 Clash。</p>
 <ol class="steps">
 <li>從 App Store 安裝「<a href="https://apps.apple.com/app/id6794257189">Clash - 基於規則的網路代理工具</a>」，它是免費的。</li>
-<li>回到想去哪 GPS 的這一步，按「設定方法」。如果畫面上的按鈕是「取得 LocalDevVPN」，請改點最下方的「我在用 Clash、Shadowrocket 等代理 App」。</li>
-<li>在「Clash」區塊按「分享設定檔」，選 Clash 匯入。Clash 詢問規則時，選「來自檔案」那一份，不要選內建規則。</li>
-<li>回到想去哪 GPS。說明頁最下方如果有「改用代理 App 連線」，請按它；沒有的話，按右上角的「完成」。</li>
-<li>打開 Clash 按「啟動」。第一次會詢問是否允許加入 VPN 設定，選「允許」。</li>
-<li>回到想去哪 GPS，按「已連線，繼續」。</li>
+<li>用 iPhone 開啟這個頁面，按下面的「分享設定檔」。
+<p><button class="button share-profile" type="button" hidden>分享設定檔</button></p>
+<p class="share-status" role="status" hidden data-unsupported="這個瀏覽器不能直接分享設定檔，請用 iPhone 的 Safari 開啟這個頁面。" data-load-failed="設定檔沒有載入成功，請重新整理頁面再試一次。" data-share-failed="分享沒有完成。請再試一次，或改用下面的下載連結。"></p>
+<p>沒有看到按鈕或分享選單的話，可以<a href="wherever-clash.yaml" download="Wherever-Clash.yaml">下載設定檔</a>，再到「檔案」App 的「下載項目」找到它，按分享。</p></li>
+<li>在分享選單選 Clash。App 那一排沒看到 Clash 的話，把那一排滑到最右邊按「更多」，就能在清單裡找到它。接著按右上角的「Import」。</li>
+<li>打開 Clash，看首頁最上面的設定檔名稱。原本沒有其他設定檔的話，它已經是剛加入的「Shared Configuration.yaml」；已經有舊設定檔的話，請點那個名稱，在清單裡選用新加入的那一份（名稱後面可能多了 (1) 之類的數字）。然後按「啟動」，第一次會詢問是否允許加入 VPN 設定，選「允許」。</li>
+<li>回到想去哪 GPS 的這一步。如果畫面上的按鈕是「取得 LocalDevVPN」，請點最下方的「我在用 Clash、Shadowrocket 等代理 App」，再按說明頁最下方的「改用代理 App 連線」。</li>
+<li>按「已連線，繼續」。</li>
 </ol>
-<div class="note">連不上的話，到 Clash 的「更多 › 連線行為 › VPN」關閉「包括所有網路」，再試一次。已經在用 Shadowrocket 等代理 App 的話也可以直接用，設定方法在同一個說明頁裡。Clash 目前沒有在俄羅斯的 App Store 上架。</div>
+<div class="note"><strong>開著 Clash 時上網變慢？</strong>1.2.2 和更早的版本在 App 裡分享的設定檔可能會讓上網變慢。請照上面第 2 到 4 步把新的設定檔加入 Clash，並在第 4 步選用新加入的那一份。</div>
+<div class="note">用這份設定檔時，手機的上網流量都是直接連出去，不會轉送到任何代理伺服器；開著 Clash 時，手機查詢網域名稱（DNS）會由 Clash 處理，它使用 Cloudflare（1.1.1.1）和 Google（8.8.8.8）的 DNS 伺服器。連不上的話，到 Clash 的「更多 › 連線行為 › VPN」關閉「包括所有網路」，再試一次。已經在用 Shadowrocket 等代理 App 的話也可以直接用，App 這一步的說明頁有設定方法。Clash 目前沒有在俄羅斯的 App Store 上架。</div>
 <p><strong>已經安裝 LocalDevVPN：</strong>可以照常使用，請不要刪除它。</p>
 <ol class="steps">
 <li>打開 LocalDevVPN 並開啟 VPN，預設的 IP 不用更改。</li>
@@ -191,17 +196,21 @@ h2{scroll-margin-top:16px}
 </ol>
 
 <h2 id="en-3">3. Install and connect the tunnel app</h2>
-<p>Wherever GPS needs a second app to open a private tunnel on your iPhone so it can reach the iPhone's location system. The tunnel only carries connections inside the phone and doesn't change how you browse.</p>
+<p>Wherever GPS needs a second app to open a private tunnel on your iPhone so it can reach the iPhone's location system.</p>
 <p><strong>New users: use the free Clash app.</strong> LocalDevVPN can't be downloaded from the App Store right now, so use Clash instead.</p>
 <ol class="steps">
 <li>Install <a href="https://apps.apple.com/app/id6794257189">Clash - Rule Based Proxy</a> from the App Store. It's free.</li>
-<li>Back in Wherever GPS, on this step, tap Setup Guide. If the button says Get LocalDevVPN instead, tap “I use a proxy app like Clash or Shadowrocket” at the bottom.</li>
-<li>Under Clash, tap Share Profile and choose Clash to import it. When Clash asks for rules, pick the one “From File”, not a built-in rule set.</li>
-<li>Go back to Wherever GPS. If the guide shows “Use a Proxy App Instead” at the bottom, tap it; otherwise tap Done at the top right.</li>
-<li>Open Clash and tap Start. The first time, allow it to add VPN configurations.</li>
-<li>Go back to Wherever GPS and tap “Connected, Continue”.</li>
+<li>Open this page on your iPhone and tap Share Profile below.
+<p><button class="button share-profile" type="button" hidden>Share Profile</button></p>
+<p class="share-status" role="status" hidden data-unsupported="This browser can't share the profile directly. Open this page in Safari on your iPhone." data-load-failed="The profile didn't load. Reload this page and try again." data-share-failed="Sharing didn't finish. Try again, or use the download link below."></p>
+<p>If you see no button or no share sheet, <a href="wherever-clash.yaml" download="Wherever-Clash.yaml">download the profile</a>, find it under Downloads in the Files app, then tap Share.</p></li>
+<li>Choose Clash in the share sheet. If Clash isn't in the row of apps, scroll that row to the end, tap More and pick it from the list. Then tap Import at the top right.</li>
+<li>Open Clash and look at the profile name at the top of its home screen. If Clash had no other profile, it is already the one you just added, “Shared Configuration.yaml”. If it had an older profile, tap that name and select the newly added one in the list (its name may end in a number such as (1)). Then tap START. The first time, allow it to add VPN configurations.</li>
+<li>Go back to Wherever GPS, on this step. If the button says Get LocalDevVPN, tap “I use a proxy app like Clash or Shadowrocket” at the bottom, then “Use a Proxy App Instead” at the bottom of the guide.</li>
+<li>Tap “Connected, Continue”.</li>
 </ol>
-<div class="note">If it won't connect, turn off Include All Networks in Clash under More › Connection Behavior › VPN and try again. If you already use a proxy app such as Shadowrocket, you can use that instead; the same guide shows how. Clash isn't on the App Store in Russia at the moment.</div>
+<div class="note"><strong>Browsing is slow while Clash is on?</strong> The profile shared from inside the app in version 1.2.2 and earlier can slow down browsing. Follow steps 2 to 4 above to add the new profile to Clash, and select the newly added one in step 4.</div>
+<div class="note">With this profile, your phone's traffic goes straight out and nothing is relayed through a proxy server; while Clash is on, it handles your phone's domain name lookups (DNS) using the DNS servers of Cloudflare (1.1.1.1) and Google (8.8.8.8). If it won't connect, turn off Include All Networks in Clash under More › Connection Behavior › VPN and try again. If you already use a proxy app such as Shadowrocket, you can use that instead; the guide on this step in the app shows how. Clash isn't on the App Store in Russia at the moment.</div>
 <p><strong>You already have LocalDevVPN:</strong> it keeps working. Please don't delete it.</p>
 <ol class="steps">
 <li>Open LocalDevVPN and turn on the VPN; leave the default IP as is.</li>
@@ -301,5 +310,63 @@ h2{scroll-margin-top:16px}
 </article>
 </main>
 <footer class="wrap">© 2026 想去哪 GPS · <a href="privacy.html">隱私權政策 Privacy</a> · <a href="terms.html">使用條款 Terms</a> · <a href="support.html">支援 Support</a></footer>
+<script>
+// "Share Profile" buttons: share the hosted Clash profile as a file, the way the app's own
+// button does, so Clash imports it once. The buttons appear once the file is loaded and the
+// browser can share it; otherwise a message says why, and the download link is always there.
+(function () {
+  var buttons = document.querySelectorAll('.share-profile');
+  var statuses = document.querySelectorAll('.share-status');
+  var file = null;
+  var sharing = false;
+  function each(list, act) { Array.prototype.forEach.call(list, act); }
+  // state: 'ready', or the message to show: 'unsupported', 'load-failed', 'share-failed'.
+  function show(state) {
+    var usable = state === 'ready' || state === 'share-failed';
+    each(buttons, function (button) { button.hidden = !usable; });
+    each(statuses, function (status) {
+      var message = state === 'ready' ? '' : (status.getAttribute('data-' + state) || '');
+      status.textContent = message;
+      status.hidden = !message;
+    });
+  }
+  function canShare(candidate) {
+    try { return !!navigator.canShare({ files: [candidate] }); } catch (error) { return false; }
+  }
+  if (typeof File !== 'function' || !navigator.share || !navigator.canShare) {
+    show('unsupported');
+    return;
+  }
+  // Loaded ahead of the tap: the share sheet may only open straight from the tap itself.
+  fetch('wherever-clash.yaml', { cache: 'no-store' })
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.text();
+    })
+    .then(function (text) {
+      var candidate = new File([text], 'Wherever-Clash.yaml', { type: 'application/yaml' });
+      if (!canShare(candidate)) {
+        show('unsupported');
+        return;
+      }
+      file = candidate;
+      show('ready');
+    })
+    .catch(function () { show('load-failed'); });
+  each(buttons, function (button) {
+    button.addEventListener('click', function () {
+      if (!file || sharing) return;
+      sharing = true;
+      show('ready');
+      navigator.share({ files: [file] })
+        .catch(function (error) {
+          // Closing the share sheet is not a failure.
+          if (!error || error.name !== 'AbortError') show('share-failed');
+        })
+        .then(function () { sharing = false; });
+    });
+  });
+})();
+</script>
 </body>
 </html>
