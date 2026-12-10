@@ -17,10 +17,19 @@
 <h1>支援與常見問題</h1>
 <p class="meta"><a href="#en">English</a></p>
 
-<div class="card"><h3>第一次設定？</h3><p>請看<a href="setup.html">圖文設定教學</a>，開發者模式、配對、LocalDevVPN 和行動數據，每一步都有截圖。</p></div>
-<div class="card"><h3>需要準備什麼？</h3><p>iOS 27 以上的 iPhone、開啟「開發者模式」，以及 App Store 上的 LocalDevVPN。第一次打開 App 會帶你完成配對和連線，大約兩分鐘，不需要電腦。</p></div>
+<div class="summary" id="notice">
+<p><strong>公告（2026 年 12 月 10 日）：LocalDevVPN 目前無法從 App Store 下載。</strong></p>
+<ul>
+<li><strong>已經安裝 LocalDevVPN：</strong>可以照常使用，請不要刪除它。</li>
+<li><strong>以前下載過，但現在手機上沒有：</strong>到 App Store 點右上角的頭像，在已購買的 App 裡找 LocalDevVPN。LocalDevVPN 的開發者表示，下載過的人仍然可以重新下載。</li>
+<li><strong>新用戶：</strong>請改用免費的 Clash，步驟在<a href="setup.html#zh-3">設定教學的第 3 步</a>。</li>
+</ul>
+</div>
+
+<div class="card"><h3>第一次設定？</h3><p>請看<a href="setup.html">圖文設定教學</a>，開發者模式、配對、通道 App 和行動數據，一步一步說明。</p></div>
+<div class="card"><h3>需要準備什麼？</h3><p>iOS 27 以上的 iPhone、開啟「開發者模式」，以及一個免費的通道 App：新用戶用 Clash，已經安裝 LocalDevVPN 的可以繼續用。第一次打開 App 會帶你完成配對和連線，大約五分鐘，不需要電腦。</p></div>
 <div class="card"><h3>為什麼要關閉行動數據？</h3><p>開著行動數據時，手機上的開發者通道無法建立。只有「連線那一下」需要關閉，連上後就可以再打開，定位會維持。在「設定 › 行動數據」加入自動切換捷徑後，App 會幫你自動切換。</p></div>
-<div class="card"><h3>顯示「未連線 VPN」或「已中斷」</h3><p>打開 LocalDevVPN 確認已連線，再回到 App 點狀態列或「重新連線」。如果還是不行，請確認連線當下行動數據是關閉的。</p></div>
+<div class="card"><h3>顯示「未連線 VPN」或「已中斷」</h3><p>打開 Clash（或 LocalDevVPN）確認已經啟動，再回到 App 點狀態列或「重新連線」。如果還是不行，請確認連線當下行動數據是關閉的。</p></div>
 <div class="card"><h3>有些 App 或遊戲讀不到模擬的位置</h3><p>iOS 會替模擬的位置加上「由軟體模擬」的標記，部分 App 和遊戲會因此拒絕使用。這是系統行為，App 無法移除。你可以在「設定 › 偵測測試」查看目前的狀態。</p></div>
 <div class="card"><h3>怎麼回到真實位置？</h3><p>在模擬中的卡片按「回到真實位置」，確認後就會結束模擬。也可以用捷徑的「停止模擬定位」。</p></div>
 <div class="card"><h3>怎麼取消訂閱？</h3><p>到 iPhone 的「設定 › Apple 帳號 › 訂閱」，或在 App 的「設定 › 會員 › 管理訂閱」。在免費試用期間取消就不會扣款。</p></div>
@@ -33,10 +42,19 @@
 
 <section id="en" lang="en">
 <h1>Support &amp; FAQ</h1>
-<div class="card"><h3>Setting up for the first time?</h3><p>See the <a href="setup.html#en">setup guide</a>: Developer Mode, pairing, LocalDevVPN and Cellular Data, step by step.</p></div>
-<div class="card"><h3>What do I need?</h3><p>An iPhone on iOS 27 or later with Developer Mode on, plus LocalDevVPN from the App Store. The first launch walks you through pairing and connecting in about two minutes, no computer needed.</p></div>
+
+<div class="summary" id="notice-en">
+<p><strong>Notice (December 10, 2026): LocalDevVPN can't be downloaded from the App Store right now.</strong></p>
+<ul>
+<li><strong>You already have LocalDevVPN:</strong> it keeps working. Please don't delete it.</li>
+<li><strong>You downloaded it before but it's no longer on your iPhone:</strong> in the App Store, tap your picture at the top right and look for LocalDevVPN in your purchased apps. Its developer says people who downloaded it before can still download it again.</li>
+<li><strong>New users:</strong> use the free Clash app instead. See <a href="setup.html#en-3">step 3 of the setup guide</a>.</li>
+</ul>
+</div>
+<div class="card"><h3>Setting up for the first time?</h3><p>See the <a href="setup.html#en">setup guide</a>: Developer Mode, pairing, the tunnel app and Cellular Data, step by step.</p></div>
+<div class="card"><h3>What do I need?</h3><p>An iPhone on iOS 27 or later with Developer Mode on, plus a free tunnel app: new users use Clash, and if you already have LocalDevVPN you can keep using it. The first launch walks you through pairing and connecting in about five minutes, no computer needed.</p></div>
 <div class="card"><h3>Why turn off Cellular Data?</h3><p>The on-device developer tunnel can't open while Cellular Data is on. It only needs to be off at the moment of connecting; turn it back on afterwards and the location stays. Add the auto-switch shortcut in Settings › Cellular Data and the app does it for you.</p></div>
-<div class="card"><h3>It says “VPN not connected” or “Disconnected”</h3><p>Open LocalDevVPN and make sure it's connected, then come back and tap the status pill or Reconnect. If that doesn't help, make sure Cellular Data is off at the moment of connecting.</p></div>
+<div class="card"><h3>It says “VPN not connected” or “Disconnected”</h3><p>Open Clash (or LocalDevVPN) and make sure it's started, then come back and tap the status pill or Reconnect. If that doesn't help, make sure Cellular Data is off at the moment of connecting.</p></div>
 <div class="card"><h3>Some apps or games don't use the simulated location</h3><p>iOS marks simulated locations as “simulated by software”, and some apps and games reject them. This is system behavior that no app can remove. Check Settings › Detection Test to see the current status.</p></div>
 <div class="card"><h3>How do I go back to my real location?</h3><p>Tap Back to Real Location on the card while simulating and confirm. You can also use the Stop Simulated Location shortcut.</p></div>
 <div class="card"><h3>How do I cancel my subscription?</h3><p>In the iPhone Settings app, go to Apple Account › Subscriptions, or in the app go to Settings › Membership › Manage Subscription. Cancel during the free trial and you won't be charged.</p></div>
