@@ -1,0 +1,27 @@
+# Wherever GPS: Clash in place of LocalDevVPN (direct only, no proxy)
+mode: rule
+dns:
+  enable: true
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+    - tls://1.1.1.1:853
+    - tls://8.8.8.8:853
+tun:
+  enable: true
+  loopback-address:
+    - 10.7.0.1
+proxies:
+  - name: Direct
+    type: direct
+proxy-groups:
+  - name: Wherever
+    type: select
+    proxies:
+      - Direct
+rules:
+  - IP-CIDR,10.7.0.1/32,DIRECT,no-resolve
+  - MATCH,Wherever
