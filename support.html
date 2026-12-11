@@ -23,8 +23,9 @@
 <li><strong>版本資訊：</strong>Clash 在 12 月 11 日宣布，下一個 iOS 正式版將移除回環功能。TestFlight 版 1.0.21（247）會忽略設定檔裡的回環設定，不會顯示錯誤。截至 2026 年 12 月 11 日，App Store 提供的仍是 1.0.20，1.0.21 的上架日期尚未公布。新版上架後，已安裝的 Clash 也可能自動更新。</li>
 <li><strong>連線時會怎樣：</strong>如果你使用 Clash 1.0.21 或更新版本，想去哪 GPS 就無法透過 Clash 連線。嘗試傳送時，想去哪 GPS 會顯示以「無法開啟開發者通道」開頭的訊息。在這些版本的 Clash 裡，依照訊息檢查 10.7.0.1 的回環設定也無法恢復連線。</li>
 <li><strong>不受影響：</strong>Clash 1.0.20 和更早的版本，以及還裝著 LocalDevVPN 的 iPhone。</li>
-<li><strong>準備訂閱：</strong>如果你需要安裝 Clash，請在開始 7 天免費試用前，到 App Store 確認 Clash 的版本。如果是 1.0.21 或更新版本，而你的 iPhone 也沒有安裝 LocalDevVPN，目前就沒有我們測試過、可供你使用的免費連線方式，請先不要訂閱。</li>
-<li><strong>試用中或已付費訂閱：</strong>如果你已無法使用想去哪 GPS，可以到 iPhone 的「設定 › Apple 帳號 › 訂閱」，選擇「想去哪 GPS」並取消訂閱。</li>
+<li><strong>目前可用的做法：</strong>2026 年 12 月 11 日，我們在一支 iPhone 上使用 Clash Meta，成功連線並傳送位置，步驟在<a href="setup.html#zh-3">設定教學的第 3 步</a>。這個做法依賴 Clash Meta 現有的功能，之後可能失效。</li>
+<li><strong>準備訂閱：</strong>請在 7 天免費試用期間照教學完成設定，確認可以傳送。</li>
+<li><strong>試用中或已付費訂閱：</strong>如果 Clash 更新後連不上，可以改用 Clash Meta。仍然無法使用想去哪 GPS 的話，可以到 iPhone 的「設定 › Apple 帳號 › 訂閱」，選擇「想去哪 GPS」並取消訂閱。</li>
 </ul>
 </div>
 
@@ -33,16 +34,16 @@
 <ul>
 <li><strong>已經安裝 LocalDevVPN：</strong>可以照常使用，請不要刪除它。</li>
 <li><strong>以前下載過，但現在手機上沒有：</strong>到 App Store 點右上角的頭像，在已購買的 App 裡找 LocalDevVPN。LocalDevVPN 的開發者表示，下載過的人仍然可以重新下載。</li>
-<li><strong>新用戶：</strong>原本可以改用免費的 Clash（步驟在<a href="setup.html#zh-3">設定教學的第 3 步</a>），但請先看上面 12 月 11 日的公告。</li>
+<li><strong>新用戶：</strong>請照<a href="setup.html#zh-3">設定教學的第 3 步</a>改用 Clash Meta，並先看上面 12 月 11 日的公告。</li>
 </ul>
 </div>
 
 <div class="card"><h3>第一次設定？</h3><p>請看<a href="setup.html">圖文設定教學</a>，開發者模式、配對、通道 App 和行動數據，一步一步說明。</p></div>
-<div class="card"><h3>需要準備什麼？</h3><p>iOS 27 以上的 iPhone、開啟「開發者模式」，以及一個相容的通道 App：可使用免費的 Clash 1.0.20 或更早版本，或繼續使用 iPhone 上已安裝的 LocalDevVPN。第一次打開 App 會帶你完成配對和連線，大約五分鐘，不需要電腦。</p></div>
+<div class="card"><h3>需要準備什麼？</h3><p>iOS 27 以上的 iPhone、開啟「開發者模式」，以及一個相容的通道 App。2026 年 12 月 11 日，我們在一支 iPhone 上使用 Clash Meta，成功連線並傳送位置；這個做法之後可能失效。也可以繼續使用 Clash 1.0.20 或更早版本，或 iPhone 上已安裝的 LocalDevVPN。第一次打開 App 會帶你完成配對和連線，大約五分鐘，不需要電腦。</p></div>
 <div class="card"><h3>為什麼要關閉行動數據？</h3><p>開著行動數據時，手機上的開發者通道無法建立。只有「連線那一下」需要關閉，連上後就可以再打開，定位會維持。在「設定 › 行動數據」加入自動切換捷徑後，App 會幫你自動切換。</p></div>
-<div class="card"><h3>顯示「未連線 VPN」或「已中斷」</h3><p>打開 Clash（或 LocalDevVPN）確認已經啟動，再回到 App 點狀態列或「重新連線」。如果還是不行，請確認連線當下行動數據是關閉的。</p></div>
+<div class="card"><h3>顯示「未連線 VPN」或「已中斷」</h3><p>打開你的通道 App（Clash Meta、Clash 1.0.20 或更早版本，或 LocalDevVPN），確認它的 VPN 已經開啟，再回到 App 點狀態列或「重新連線」。如果還是不行，請確認連線當下行動數據是關閉的。</p></div>
 <div class="card"><h3>開著 Clash 時上網變慢</h3><p>1.2.2 和更早的版本在 App 裡分享的設定檔可能會讓上網變慢；它也沒有指定 DNS 伺服器，Clash 會使用自己預設的伺服器。請到<a href="setup.html#zh-3">設定教學的第 3 步</a>，用那裡的「分享設定檔」按鈕把新的設定檔加入 Clash，再點 Clash 首頁最上面的設定檔名稱，選用新加入的那一份。新的設定檔使用 Cloudflare 和 Google 的 DNS 伺服器。</p></div>
-<div class="card"><h3>模擬期間可以關掉 Clash 嗎？</h3><p>模擬期間請保持 Clash 連線，關掉後定位大約半分鐘內會回到真實位置。使用 LocalDevVPN 的話，也請保持它的 VPN 連線。</p></div>
+<div class="card"><h3>模擬期間可以關掉通道 App 的 VPN 嗎？</h3><p>模擬期間請保持通道 App（Clash Meta、Clash 1.0.20 或更早版本，或 LocalDevVPN）的 VPN 連線，關掉後定位大約半分鐘內會回到真實位置。</p></div>
 <div class="card"><h3>有些 App 或遊戲讀不到模擬的位置</h3><p>iOS 會替模擬的位置加上「由軟體模擬」的標記，部分 App 和遊戲會因此拒絕使用。這是系統行為，App 無法移除。你可以在「設定 › 偵測測試」查看目前的狀態。</p></div>
 <div class="card"><h3>怎麼回到真實位置？</h3><p>在模擬中的卡片按「回到真實位置」，確認後就會結束模擬。也可以用捷徑的「停止模擬定位」。</p></div>
 <div class="card"><h3>怎麼取消訂閱？</h3><p>到 iPhone 的「設定 › Apple 帳號 › 訂閱」，或在 App 的「設定 › 會員 › 管理訂閱」。在免費試用期間取消就不會扣款。</p></div>
@@ -62,8 +63,9 @@
 <li><strong>Version information:</strong> On December 11, Clash announced that its next iOS release would remove loopback support. TestFlight version 1.0.21 (247) ignores the loopback setting in a profile without showing an error. As of December 11, 2026, the App Store still offered 1.0.20, and the release date for 1.0.21 was unknown. Installed copies of Clash may update automatically after release.</li>
 <li><strong>What happens when you connect:</strong> Wherever GPS cannot connect through Clash 1.0.21 or later. When you try to teleport, Wherever GPS shows a message beginning “Couldn't open the developer tunnel.” Checking the loopback setting for 10.7.0.1 cannot restore the connection in these versions of Clash.</li>
 <li><strong>Not affected:</strong> Clash 1.0.20 and earlier, and iPhones that still have LocalDevVPN.</li>
-<li><strong>Before subscribing:</strong> If you need to install Clash, check its version on the App Store before starting the 7-day free trial. If it is 1.0.21 or later and your iPhone does not already have LocalDevVPN, we have no tested free connection method for you. Please hold off on subscribing.</li>
-<li><strong>During your trial or paid subscription:</strong> If you can no longer use Wherever GPS, open iPhone Settings › Apple Account › Subscriptions, select Wherever GPS, and cancel your subscription.</li>
+<li><strong>What works at the moment:</strong> On December 11, 2026, we connected and used Teleport successfully on one iPhone with Clash Meta. The steps are in <a href="setup.html#en-3">step 3 of the setup guide</a>. This relies on a feature Clash Meta has today and may stop working later.</li>
+<li><strong>Before subscribing:</strong> Use the 7-day free trial to complete the setup and confirm that Teleport works.</li>
+<li><strong>During your trial or paid subscription:</strong> If Wherever GPS stops connecting after Clash updates, you can switch to Clash Meta. If you still cannot use Wherever GPS, open iPhone Settings › Apple Account › Subscriptions, select Wherever GPS, and cancel your subscription.</li>
 </ul>
 </div>
 
@@ -72,15 +74,15 @@
 <ul>
 <li><strong>You already have LocalDevVPN:</strong> it keeps working. Please don't delete it.</li>
 <li><strong>You downloaded it before but it's no longer on your iPhone:</strong> in the App Store, tap your picture at the top right and look for LocalDevVPN in your purchased apps. Its developer says people who downloaded it before can still download it again.</li>
-<li><strong>New users:</strong> the free Clash app has been the replacement (see <a href="setup.html#en-3">step 3 of the setup guide</a>), but read the December 11 notice above first.</li>
+<li><strong>New users:</strong> follow <a href="setup.html#en-3">step 3 of the setup guide</a> and use Clash Meta instead, and read the December 11 notice above first.</li>
 </ul>
 </div>
 <div class="card"><h3>Setting up for the first time?</h3><p>See the <a href="setup.html#en">setup guide</a>: Developer Mode, pairing, the tunnel app and Cellular Data, step by step.</p></div>
-<div class="card"><h3>What do I need?</h3><p>An iPhone on iOS 27 or later with Developer Mode on, plus a compatible tunnel app. You can use the free Clash app, version 1.0.20 or earlier, or keep using LocalDevVPN if it is already installed on your iPhone. The first launch walks you through pairing and connecting in about five minutes, no computer needed.</p></div>
+<div class="card"><h3>What do I need?</h3><p>An iPhone on iOS 27 or later with Developer Mode on, plus a compatible tunnel app. On December 11, 2026, we connected and used Teleport successfully on one iPhone with Clash Meta; this may stop working later. You can also keep using Clash 1.0.20 or earlier, or LocalDevVPN if it is already installed on your iPhone. The first launch walks you through pairing and connecting in about five minutes, no computer needed.</p></div>
 <div class="card"><h3>Why turn off Cellular Data?</h3><p>The on-device developer tunnel can't open while Cellular Data is on. It only needs to be off at the moment of connecting; turn it back on afterwards and the location stays. Add the auto-switch shortcut in Settings › Cellular Data and the app does it for you.</p></div>
-<div class="card"><h3>It says “VPN not connected” or “Disconnected”</h3><p>Open Clash (or LocalDevVPN) and make sure it's started, then come back and tap the status pill or Reconnect. If that doesn't help, make sure Cellular Data is off at the moment of connecting.</p></div>
+<div class="card"><h3>It says “VPN not connected” or “Disconnected”</h3><p>Open your tunnel app (Clash Meta, Clash 1.0.20 or earlier, or LocalDevVPN) and make sure its VPN is on, then come back and tap the status pill or Reconnect. If that doesn't help, make sure Cellular Data is off at the moment of connecting.</p></div>
 <div class="card"><h3>Browsing is slow while Clash is on</h3><p>The profile shared from inside the app in version 1.2.2 and earlier can slow down browsing. It also names no DNS servers, so Clash uses its own defaults. Go to <a href="setup.html#en-3">step 3 of the setup guide</a>, use the Share Profile button there to add the new profile to Clash, then tap the profile name at the top of Clash's home screen and select the newly added one. The new profile uses the DNS servers of Cloudflare and Google.</p></div>
-<div class="card"><h3>Can I turn Clash off while simulating?</h3><p>Keep Clash connected while simulating. After you turn Clash off, your iPhone returns to its real location within about half a minute. If you use LocalDevVPN, keep its VPN connected too.</p></div>
+<div class="card"><h3>Can I turn the tunnel app's VPN off while simulating?</h3><p>Keep your tunnel app's VPN (Clash Meta, Clash 1.0.20 or earlier, or LocalDevVPN) connected while simulating. After you turn it off, your iPhone returns to its real location within about half a minute.</p></div>
 <div class="card"><h3>Some apps or games don't use the simulated location</h3><p>iOS marks simulated locations as “simulated by software”, and some apps and games reject them. This is system behavior that no app can remove. Check Settings › Detection Test to see the current status.</p></div>
 <div class="card"><h3>How do I go back to my real location?</h3><p>Tap Back to Real Location on the card while simulating and confirm. You can also use the Stop Simulated Location shortcut.</p></div>
 <div class="card"><h3>How do I cancel my subscription?</h3><p>In the iPhone Settings app, go to Apple Account › Subscriptions, or in the app go to Settings › Membership › Manage Subscription. Cancel during the free trial and you won't be charged.</p></div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="想去哪 GPS（Wherever GPS）設定教學：開發者模式、配對、通道 App（Clash）、行動數據，一步一步完成。Setup guide.">
+<meta name="description" content="想去哪 GPS（Wherever GPS）設定教學：開發者模式、配對、通道 App、行動數據，一步一步完成。Setup guide.">
 <title>設定教學｜想去哪 GPS</title>
 <link rel="stylesheet" href="style.css">
 <style>
@@ -44,8 +44,9 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <li><strong>版本資訊：</strong>Clash 在 12 月 11 日宣布，下一個 iOS 正式版將移除回環功能。TestFlight 版 1.0.21（247）會忽略設定檔裡的回環設定，不會顯示錯誤。截至 2026 年 12 月 11 日，App Store 提供的仍是 1.0.20，1.0.21 的上架日期尚未公布。新版上架後，已安裝的 Clash 也可能自動更新。</li>
 <li><strong>連線時會怎樣：</strong>如果你使用 Clash 1.0.21 或更新版本，想去哪 GPS 就無法透過 Clash 連線。嘗試傳送時，想去哪 GPS 會顯示以「無法開啟開發者通道」開頭的訊息。在這些版本的 Clash 裡，依照訊息檢查 10.7.0.1 的回環設定也無法恢復連線。</li>
 <li><strong>不受影響：</strong>Clash 1.0.20 和更早的版本，以及還裝著 LocalDevVPN 的 iPhone。</li>
-<li><strong>準備訂閱：</strong>如果你需要安裝 Clash，請在開始 7 天免費試用前，到 App Store 確認 Clash 的版本。如果是 1.0.21 或更新版本，而你的 iPhone 也沒有安裝 LocalDevVPN，目前就沒有我們測試過、可供你使用的免費連線方式，請先不要訂閱。</li>
-<li><strong>試用中或已付費訂閱：</strong>如果你已無法使用想去哪 GPS，可以到 iPhone 的「設定 › Apple 帳號 › 訂閱」，選擇「想去哪 GPS」並取消訂閱。</li>
+<li><strong>目前可用的做法：</strong>2026 年 12 月 11 日，我們在一支 iPhone 上使用 Clash Meta，成功連線並傳送位置，步驟在<a href="setup.html#zh-3">設定教學的第 3 步</a>。這個做法依賴 Clash Meta 現有的功能，之後可能失效。</li>
+<li><strong>準備訂閱：</strong>請在 7 天免費試用期間照教學完成設定，確認可以傳送。</li>
+<li><strong>試用中或已付費訂閱：</strong>如果 Clash 更新後連不上，可以改用 Clash Meta。仍然無法使用想去哪 GPS 的話，可以到 iPhone 的「設定 › Apple 帳號 › 訂閱」，選擇「想去哪 GPS」並取消訂閱。</li>
 </ul>
 </div>
 
@@ -54,10 +55,10 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <ul>
 <li><strong>已經安裝 LocalDevVPN：</strong>可以照常使用，請不要刪除它。</li>
 <li><strong>以前下載過，但現在手機上沒有：</strong>到 App Store 點右上角的頭像，在已購買的 App 裡找 LocalDevVPN。LocalDevVPN 的開發者表示，下載過的人仍然可以重新下載。</li>
-<li><strong>新用戶：</strong>原本可以改用免費的 Clash（步驟在<a href="setup.html#zh-3">設定教學的第 3 步</a>），但請先看上面 12 月 11 日的公告。</li>
+<li><strong>新用戶：</strong>請照<a href="setup.html#zh-3">設定教學的第 3 步</a>改用 Clash Meta，並先看上面 12 月 11 日的公告。</li>
 </ul>
 </div>
-<p class="lead">第一次使用要完成四個步驟，大約五分鐘，不需要電腦。之後每次使用只要打開 App 就可以傳送。</p>
+<p class="lead">第一次使用要完成四個步驟，大約五分鐘，不需要電腦。完成設定後，如果沒有設定自動連線，每次使用前請先連上通道 App 的 VPN，再打開想去哪 GPS。</p>
 
 <ol class="toc">
 <li><a href="#zh-1">打開開發者模式</a></li>
@@ -102,20 +103,75 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 
 <h2 id="zh-3">3. 安裝並連接通道 App</h2>
 <p>想去哪 GPS 需要另一個 App 在 iPhone 上建立一條私人通道，才能和 iPhone 的定位系統溝通。</p>
-<p><strong>以下步驟只適用於 Clash 1.0.20 或更早版本。</strong>如果你打算安裝免費的 Clash，請先到 App Store 確認版本。想去哪 GPS 無法透過 Clash 1.0.21 或更新版本連線。<a href="#notice-clash">查看 12 月 11 日的公告</a>。</p>
+<p><strong>目前可用的做法：Clash Meta。</strong>下面是我們在 2026 年 12 月 11 日在一支 iPhone 上實際操作的步驟，做完之後成功連線並傳送位置。它依賴 Clash Meta 現有的功能，Clash Meta 之後的版本可能不再支援，屆時這一頁會更新。<a href="#notice-clash">查看 12 月 11 日的公告</a>。</p>
 <ol class="steps">
-<li>從 App Store 安裝「<a href="https://apps.apple.com/app/id6794257189">Clash - 基於規則的網路代理工具</a>」，它是免費的。</li>
+<li>從 App Store 安裝「<a href="https://apps.apple.com/app/id6809623222">Clash Meta</a>」。</li>
+<li>用 iPhone 開啟這個頁面，按下面的「複製設定檔內容」。
+<p><button class="button copy-profile" type="button" hidden>複製設定檔內容</button></p>
+<p class="copy-status" role="status" hidden data-copied="已複製。" data-load-failed="設定檔沒有載入成功，請重新整理頁面再試一次，或用下面的文字框。" data-copy-failed="複製沒有成功。請改用下面的文字框。"></p>
+<details><summary>沒有看到按鈕，或複製不成功</summary>
+<p>點一下文字框，選「全選」，再選「拷貝」。</p>
+<textarea class="profile-text" readonly rows="10" style="width:100%;font-family:ui-monospace,Menlo,monospace;font-size:.85em"># Wherever GPS: Clash in place of LocalDevVPN (direct only, no proxy)
+mode: rule
+dns:
+  enable: true
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+    - tls://1.1.1.1:853
+    - tls://8.8.8.8:853
+tun:
+  enable: true
+  loopback-address:
+    - 10.7.0.1
+proxies:
+  - name: Direct
+    type: direct
+proxy-groups:
+  - name: Wherever
+    type: select
+    proxies:
+      - Direct
+rules:
+  - IP-CIDR,10.7.0.1/32,DIRECT,no-resolve
+  - MATCH,Wherever
+</textarea>
+</details></li>
+<li>打開 Clash Meta，點右上角的「＋」。在出現的畫面選「貼上設定」，把設定檔貼到「設定內容（YAML）」，再點右上角的「匯入」。</li>
+<li>回到 Clash Meta 的「首頁」，確認「目前節點」的代理組是「Wherever」，「代理模式」是「規則」。</li>
+<li>在首頁最上面的「網路設定」點右邊的「虛擬網卡」，把下面的開關打開。第一次會詢問是否允許加入 VPN 設定，選「允許」，再輸入 iPhone 密碼。</li>
+<li>回到想去哪 GPS 的這一步。如果畫面上的按鈕是「取得 LocalDevVPN」，請點最下方的「我在用 Clash、Shadowrocket 等代理 App」，再按說明頁最下方的「改用代理 App 連線」。這一頁如果有「VPN 沒開時，自動跳到 Clash 連線」的開關，請把它關掉，它是給原本的 Clash 用的；想要自動連線，可以照下面「選用」的做法。</li>
+<li>按「已連線，繼續」。</li>
+</ol>
+<div class="shots">
+<figure><img src="images/setup/zh-clashmeta-import.png" alt="Clash Meta 的新增設定畫面，已在「貼上設定」貼上設定檔內容" loading="lazy"><figcaption>點「＋」，在「貼上設定」貼上，按「匯入」</figcaption></figure>
+<figure><img src="images/setup/zh-clashmeta-home.png" alt="Clash Meta 首頁的網路設定，有「系統代理」和「虛擬網卡」兩個選項" loading="lazy"><figcaption>首頁的「網路設定」，點「虛擬網卡」</figcaption></figure>
+<figure><img src="images/setup/zh-clashmeta-vpn.png" alt="虛擬網卡的開關已打開，iPhone 詢問是否允許 Clash Meta 加入 VPN 設定" loading="lazy"><figcaption>打開開關，選「允許」</figcaption></figure>
+</div>
+<div class="note">這份設定檔沒有代理伺服器，手機的上網流量都是直接連出去，不會轉送到別的伺服器；它指定用 Cloudflare（1.1.1.1）和 Google（8.8.8.8）的 DNS 伺服器查詢網域名稱。如果要手動連線，請在想去哪 GPS 的「設定 › 連線」關閉「自動連線 Clash」，每次使用前先開啟 Clash Meta 的「虛擬網卡」，再打開想去哪 GPS。如果要自動連線，請照下面的步驟設定捷徑。</div>
+<p><strong>選用：讓想去哪 GPS 自動打開 Clash Meta 的 VPN。</strong>做好下面的捷徑之後，打開想去哪 GPS 時如果 VPN 沒開，它會執行這個捷徑，再回到想去哪 GPS。這也是我們在 2026 年 12 月 11 日在同一支 iPhone 上測試過的做法。</p>
+<ol class="steps">
+<li>打開 iPhone 的「捷徑」App，新增一個捷徑，名稱取為「Wherever Clash」。名稱要完全一樣，想去哪 GPS 是用名稱找到它的。已經有同名的舊捷徑（給原本的 Clash 用的）的話，直接改它的內容，把原本的動作刪掉。</li>
+<li>加入 Clash Meta 的動作「开关接管」，把「接管」設為「虚拟网卡」。這個動作的文字是簡體中文。</li>
+<li>再加入「等待」，時間設為 1 秒。</li>
+<li>到想去哪 GPS 的「設定 › 連線」，打開「自動連線 Clash」，再打開它下面的「連上後自動返回」。不要按「加入「Wherever Clash」捷徑」，那個連結加入的是給原本 Clash 用的捷徑。</li>
+</ol>
+<div class="shots">
+<figure><img src="images/setup/zh-clashmeta-shortcut.png" alt="捷徑 App 裡名為 Wherever Clash 的捷徑，內容是 Clash Meta 的「开关接管」動作（接管：虚拟网卡）和等待 1 秒" loading="lazy"><figcaption>「Wherever Clash」捷徑的內容</figcaption></figure>
+</div>
+<p><strong>還在用 Clash 1.0.20 或更早版本：</strong>可以繼續用。想去哪 GPS 無法透過 Clash 1.0.21 或更新版本連線。需要重新加入設定檔時，照下面的步驟。</p>
+<ol class="steps">
 <li>用 iPhone 開啟這個頁面，按下面的「分享設定檔」。
 <p><button class="button share-profile" type="button" hidden>分享設定檔</button></p>
 <p class="share-status" role="status" hidden data-unsupported="這個瀏覽器不能直接分享設定檔，請用 iPhone 的 Safari 開啟這個頁面。" data-load-failed="設定檔沒有載入成功，請重新整理頁面再試一次。" data-share-failed="分享沒有完成。請再試一次，或改用下面的下載連結。"></p>
 <p>沒有看到按鈕或分享選單的話，可以<a href="wherever-clash.yaml" download="Wherever-Clash.yaml">下載設定檔</a>，再到「檔案」App 的「下載項目」找到它，按分享。</p></li>
 <li>在分享選單選 Clash。App 那一排沒看到 Clash 的話，把那一排滑到最右邊按「更多」，就能在清單裡找到它。接著按右上角的「Import」。</li>
 <li>打開 Clash，看首頁最上面的設定檔名稱。原本沒有其他設定檔的話，它已經是剛加入的「Shared Configuration.yaml」；已經有舊設定檔的話，請點那個名稱，在清單裡選用新加入的那一份（名稱後面可能多了 (1) 之類的數字）。然後按「啟動」，第一次會詢問是否允許加入 VPN 設定，選「允許」。</li>
-<li>回到想去哪 GPS 的這一步。如果畫面上的按鈕是「取得 LocalDevVPN」，請點最下方的「我在用 Clash、Shadowrocket 等代理 App」，再按說明頁最下方的「改用代理 App 連線」。</li>
-<li>按「已連線，繼續」。</li>
 </ol>
-<div class="note"><strong>開著 Clash 時上網變慢？</strong>1.2.2 和更早的版本在 App 裡分享的設定檔可能會讓上網變慢。請照上面第 2 到 4 步把新的設定檔加入 Clash，並在第 4 步選用新加入的那一份。</div>
-<div class="note">用這份設定檔時，手機的上網流量都是直接連出去，不會轉送到任何代理伺服器；開著 Clash 時，手機查詢網域名稱（DNS）會由 Clash 處理，它使用 Cloudflare（1.1.1.1）和 Google（8.8.8.8）的 DNS 伺服器。連不上的話，到 Clash 的「更多 › 連線行為 › VPN」關閉「包括所有網路」，再試一次。已經在用 Shadowrocket 等代理 App 的話也可以直接用，App 這一步的說明頁有設定方法。Clash 目前沒有在俄羅斯的 App Store 上架。</div>
+<div class="note"><strong>開著 Clash 時上網變慢？</strong>1.2.2 和更早的版本在 App 裡分享的設定檔可能會讓上網變慢。請照上面的步驟把新的設定檔加入 Clash，並選用新加入的那一份。連不上的話，到 Clash 的「更多 › 連線行為 › VPN」關閉「包括所有網路」，再試一次。</div>
 <p><strong>已經安裝 LocalDevVPN：</strong>可以照常使用，請不要刪除它。</p>
 <ol class="steps">
 <li>打開 LocalDevVPN 並開啟 VPN，預設的 IP 不用更改。</li>
@@ -149,7 +205,7 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 
 <h2 id="zh-6">6. 卡住了怎麼辦</h2>
 <div class="card"><h3>開發者模式裡找不到「Pair with Wherever」</h3><p>請先在 App 按「開始配對」，並讓 App 停在等待的畫面，再去「設定」找，它會出現在開發者模式頁面的下方，可能要等幾秒。如果「Wherever」不見了，回 App 重新開始配對，再重新打開開發者模式頁面。</p></div>
-<div class="card"><h3>按了傳送卻顯示「已中斷」或連不上</h3><p>確認 Clash（或 LocalDevVPN）是開著的，並在連線的那一下關閉行動數據。用自動切換捷徑的話，App 會幫你處理。</p></div>
+<div class="card"><h3>按了傳送卻顯示「已中斷」或連不上</h3><p>確認通道 App（Clash Meta、Clash 1.0.20 或更早版本，或 LocalDevVPN）的 VPN 是開著的，並在連線的那一下關閉行動數據。用自動切換捷徑的話，App 會幫你處理。</p></div>
 <div class="card"><h3>代碼沒有出現</h3><p>請允許 App 的通知，代碼會以橫幅出現在「設定」上方；也可以切回 App 查看代碼，再回「設定」輸入。</p></div>
 <div class="card"><h3>有些 App 或遊戲讀不到模擬的位置</h3><p>iOS 會替模擬的位置加上「由軟體模擬」的標記，部分 App 和遊戲會因此拒絕使用。這是系統行為，App 無法移除。</p></div>
 <div class="card"><h3>模擬走路會增加步數嗎？</h3><p>不會。步數是 iPhone 依照實際的移動和晃動計算的，App 只改變位置，所以「健康」App 和讀取步數的 App 或遊戲都不會增加步數。</p></div>
@@ -170,8 +226,9 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <li><strong>Version information:</strong> On December 11, Clash announced that its next iOS release would remove loopback support. TestFlight version 1.0.21 (247) ignores the loopback setting in a profile without showing an error. As of December 11, 2026, the App Store still offered 1.0.20, and the release date for 1.0.21 was unknown. Installed copies of Clash may update automatically after release.</li>
 <li><strong>What happens when you connect:</strong> Wherever GPS cannot connect through Clash 1.0.21 or later. When you try to teleport, Wherever GPS shows a message beginning “Couldn't open the developer tunnel.” Checking the loopback setting for 10.7.0.1 cannot restore the connection in these versions of Clash.</li>
 <li><strong>Not affected:</strong> Clash 1.0.20 and earlier, and iPhones that still have LocalDevVPN.</li>
-<li><strong>Before subscribing:</strong> If you need to install Clash, check its version on the App Store before starting the 7-day free trial. If it is 1.0.21 or later and your iPhone does not already have LocalDevVPN, we have no tested free connection method for you. Please hold off on subscribing.</li>
-<li><strong>During your trial or paid subscription:</strong> If you can no longer use Wherever GPS, open iPhone Settings › Apple Account › Subscriptions, select Wherever GPS, and cancel your subscription.</li>
+<li><strong>What works at the moment:</strong> On December 11, 2026, we connected and used Teleport successfully on one iPhone with Clash Meta. The steps are in <a href="setup.html#en-3">step 3 of the setup guide</a>. This relies on a feature Clash Meta has today and may stop working later.</li>
+<li><strong>Before subscribing:</strong> Use the 7-day free trial to complete the setup and confirm that Teleport works.</li>
+<li><strong>During your trial or paid subscription:</strong> If Wherever GPS stops connecting after Clash updates, you can switch to Clash Meta. If you still cannot use Wherever GPS, open iPhone Settings › Apple Account › Subscriptions, select Wherever GPS, and cancel your subscription.</li>
 </ul>
 </div>
 
@@ -180,11 +237,11 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <ul>
 <li><strong>You already have LocalDevVPN:</strong> it keeps working. Please don't delete it.</li>
 <li><strong>You downloaded it before but it's no longer on your iPhone:</strong> in the App Store, tap your picture at the top right and look for LocalDevVPN in your purchased apps. Its developer says people who downloaded it before can still download it again.</li>
-<li><strong>New users:</strong> the free Clash app has been the replacement (see <a href="setup.html#en-3">step 3 of the setup guide</a>), but read the December 11 notice above first.</li>
+<li><strong>New users:</strong> follow <a href="setup.html#en-3">step 3 of the setup guide</a> and use Clash Meta instead, and read the December 11 notice above first.</li>
 </ul>
 </div>
 
-<p class="lead">The first time, there are four steps. It takes about five minutes and no computer. After that, just open the app and teleport.</p>
+<p class="lead">The first time, there are four steps. It takes about five minutes and no computer. After setup, connect your tunnel app's VPN before opening Wherever GPS unless you've set up automatic connection.</p>
 
 <ol class="toc">
 <li><a href="#en-1">Turn on Developer Mode</a></li>
@@ -219,20 +276,68 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 
 <h2 id="en-3">3. Install and connect the tunnel app</h2>
 <p>Wherever GPS needs a second app to open a private tunnel on your iPhone so it can reach the iPhone's location system.</p>
-<p><strong>These steps work only with Clash 1.0.20 or earlier.</strong> If you plan to install the free Clash app, check its version on the App Store first. Wherever GPS cannot connect through Clash 1.0.21 or later. <a href="#notice-clash-en">Read the December 11 notice</a>.</p>
+<p><strong>What works at the moment: Clash Meta.</strong> The steps below are what we did on one iPhone on December 11, 2026; after them the app connected and Teleport worked. They rely on a feature Clash Meta has today. A later version of Clash Meta may drop it, and this page will be updated if that happens. <a href="#notice-clash-en">Read the December 11 notice</a>.</p>
+<p>We used Clash Meta in Traditional Chinese, so its labels are given here in Chinese with their meaning in brackets. The screenshots are in <a href="#zh-3">the Chinese version of this step</a>.</p>
 <ol class="steps">
-<li>Install <a href="https://apps.apple.com/app/id6794257189">Clash - Rule Based Proxy</a> from the App Store. It's free.</li>
+<li>Install <a href="https://apps.apple.com/app/id6809623222">Clash Meta</a> from the App Store.</li>
+<li>Open this page on your iPhone and tap Copy Profile Text below.
+<p><button class="button copy-profile" type="button" hidden>Copy Profile Text</button></p>
+<p class="copy-status" role="status" hidden data-copied="Copied." data-load-failed="The profile didn't load. Reload this page and try again, or use the text box below." data-copy-failed="Copying didn't work. Use the text box below instead."></p>
+<details><summary>No button, or copying didn't work</summary>
+<p>Tap the text box, choose Select All, then Copy.</p>
+<textarea class="profile-text" readonly rows="10" style="width:100%;font-family:ui-monospace,Menlo,monospace;font-size:.85em"># Wherever GPS: Clash in place of LocalDevVPN (direct only, no proxy)
+mode: rule
+dns:
+  enable: true
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+    - tls://1.1.1.1:853
+    - tls://8.8.8.8:853
+tun:
+  enable: true
+  loopback-address:
+    - 10.7.0.1
+proxies:
+  - name: Direct
+    type: direct
+proxy-groups:
+  - name: Wherever
+    type: select
+    proxies:
+      - Direct
+rules:
+  - IP-CIDR,10.7.0.1/32,DIRECT,no-resolve
+  - MATCH,Wherever
+</textarea>
+</details></li>
+<li>Open Clash Meta and tap + at the top right. On the sheet that opens, choose 貼上設定 (paste configuration), paste the profile into the box under 設定內容（YAML）, then tap 匯入 (import) at the top right.</li>
+<li>Go to Clash Meta's first tab, 首頁 (home). Check that the group under 目前節點 (current node) is “Wherever” and that 代理模式 (proxy mode) is on its first option, 規則 (rule).</li>
+<li>In the card at the top of that tab, 網路設定 (network settings), tap the right-hand option, 虛擬網卡 (virtual network adapter), and turn on the switch below it. The first time, iOS asks whether Clash Meta may add VPN configurations: allow it, then enter your iPhone passcode.</li>
+<li>Go back to Wherever GPS, on this step. If the button says Get LocalDevVPN, tap “I use a proxy app like Clash or Shadowrocket” at the bottom, then “Use a Proxy App Instead” at the bottom of the guide. If this page shows the switch “When the VPN is off, jump to Clash to connect”, turn it off: it is meant for the original Clash app. To connect automatically, see the optional part below.</li>
+<li>Tap “Connected, Continue”.</li>
+</ol>
+<div class="note">This profile contains no proxy server: your phone's traffic goes straight out and nothing is relayed through another server. It names the DNS servers of Cloudflare (1.1.1.1) and Google (8.8.8.8) for domain name lookups. For manual connection, leave Auto-connect Clash off in Wherever GPS under Settings › Connection and turn on Clash Meta's virtual network adapter before opening Wherever GPS. For automatic connection, follow the shortcut steps below.</div>
+<p><strong>Optional: let Wherever GPS turn on Clash Meta's VPN by itself.</strong> With the shortcut below, opening Wherever GPS while the VPN is off runs the shortcut and comes back to Wherever GPS. We tested this too on the same iPhone on December 11, 2026.</p>
+<ol class="steps">
+<li>Open the Shortcuts app on your iPhone and create a shortcut named “Wherever Clash”. The name must match exactly: Wherever GPS finds the shortcut by its name. If you already have an older shortcut with this name (made for the original Clash), edit that one and delete its old action.</li>
+<li>Add Clash Meta's action 开关接管 (switch takeover) and set 接管 (takeover) to 虚拟网卡 (virtual network adapter). On our iPhone this action's text was in Simplified Chinese.</li>
+<li>Then add Wait and set it to 1 second.</li>
+<li>In Wherever GPS, go to Settings › Connection, turn on Auto-connect Clash, then turn on Return Automatically below it. Don't tap Add the “Wherever Clash” Shortcut: that link adds the shortcut made for the original Clash.</li>
+</ol>
+<p><strong>Still using Clash 1.0.20 or earlier:</strong> it keeps working. Wherever GPS cannot connect through Clash 1.0.21 or later. To add the profile to Clash again, follow these steps.</p>
+<ol class="steps">
 <li>Open this page on your iPhone and tap Share Profile below.
 <p><button class="button share-profile" type="button" hidden>Share Profile</button></p>
 <p class="share-status" role="status" hidden data-unsupported="This browser can't share the profile directly. Open this page in Safari on your iPhone." data-load-failed="The profile didn't load. Reload this page and try again." data-share-failed="Sharing didn't finish. Try again, or use the download link below."></p>
 <p>If you see no button or no share sheet, <a href="wherever-clash.yaml" download="Wherever-Clash.yaml">download the profile</a>, find it under Downloads in the Files app, then tap Share.</p></li>
 <li>Choose Clash in the share sheet. If Clash isn't in the row of apps, scroll that row to the end, tap More and pick it from the list. Then tap Import at the top right.</li>
 <li>Open Clash and look at the profile name at the top of its home screen. If Clash had no other profile, it is already the one you just added, “Shared Configuration.yaml”. If it had an older profile, tap that name and select the newly added one in the list (its name may end in a number such as (1)). Then tap START. The first time, allow it to add VPN configurations.</li>
-<li>Go back to Wherever GPS, on this step. If the button says Get LocalDevVPN, tap “I use a proxy app like Clash or Shadowrocket” at the bottom, then “Use a Proxy App Instead” at the bottom of the guide.</li>
-<li>Tap “Connected, Continue”.</li>
 </ol>
-<div class="note"><strong>Browsing is slow while Clash is on?</strong> The profile shared from inside the app in version 1.2.2 and earlier can slow down browsing. Follow steps 2 to 4 above to add the new profile to Clash, and select the newly added one in step 4.</div>
-<div class="note">With this profile, your phone's traffic goes straight out and nothing is relayed through a proxy server; while Clash is on, it handles your phone's domain name lookups (DNS) using the DNS servers of Cloudflare (1.1.1.1) and Google (8.8.8.8). If it won't connect, turn off Include All Networks in Clash under More › Connection Behavior › VPN and try again. If you already use a proxy app such as Shadowrocket, you can use that instead; the guide on this step in the app shows how. Clash isn't on the App Store in Russia at the moment.</div>
+<div class="note"><strong>Browsing is slow while Clash is on?</strong> The profile shared from inside the app in version 1.2.2 and earlier can slow down browsing. Follow the steps above to add the new profile to Clash and select the newly added one. If it won't connect, turn off Include All Networks in Clash under More › Connection Behavior › VPN and try again.</div>
 <p><strong>You already have LocalDevVPN:</strong> it keeps working. Please don't delete it.</p>
 <ol class="steps">
 <li>Open LocalDevVPN and turn on the VPN; leave the default IP as is.</li>
@@ -256,7 +361,7 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 
 <h2 id="en-6">6. If you get stuck</h2>
 <div class="card"><h3>I can't find “Pair with Wherever” in Developer Mode</h3><p>Tap Start Pairing in the app first and leave it waiting, then look near the bottom of the Developer Mode page; it can take a few seconds to appear. If “Wherever” disappears, start pairing again in the app and reopen the Developer Mode page.</p></div>
-<div class="card"><h3>Teleport says Disconnected or can't connect</h3><p>Make sure Clash (or LocalDevVPN) is on, and turn off Cellular Data at the moment of connecting. With the Auto Switch shortcut, the app does this for you.</p></div>
+<div class="card"><h3>Teleport says Disconnected or can't connect</h3><p>Make sure your tunnel app's VPN (Clash Meta, Clash 1.0.20 or earlier, or LocalDevVPN) is on, and turn off Cellular Data at the moment of connecting. With the Auto Switch shortcut, the app does this for you.</p></div>
 <div class="card"><h3>The code doesn't appear</h3><p>Allow notifications so the code shows as a banner on top of Settings, or switch back to the app to read it.</p></div>
 <div class="card"><h3>Some apps or games don't use the simulated location</h3><p>iOS marks simulated locations as “simulated by software”, and some apps and games reject them. This is system behavior and the app can't remove it.</p></div>
 <div class="card"><h3>Does simulated walking add steps?</h3><p>No. Your iPhone counts steps from real movement. The app only changes the location, so the Health app and apps or games that read steps won't change.</p></div>
@@ -386,6 +491,41 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
           if (!error || error.name !== 'AbortError') show('share-failed');
         })
         .then(function () { sharing = false; });
+    });
+  });
+})();
+
+// "Copy profile" buttons: Clash Meta takes the profile as pasted text. A button appears once
+// the file is loaded and the browser can write to the clipboard; the text box under it holds
+// the same text for copying by hand.
+(function () {
+  var buttons = document.querySelectorAll('.copy-profile');
+  var statuses = document.querySelectorAll('.copy-status');
+  var text = null;
+  function each(list, act) { Array.prototype.forEach.call(list, act); }
+  function say(state) {
+    each(statuses, function (status) {
+      var message = status.getAttribute('data-' + state) || '';
+      status.textContent = message;
+      status.hidden = !message;
+    });
+  }
+  if (!buttons.length || !navigator.clipboard || !navigator.clipboard.writeText) return;
+  // Loaded ahead of the tap: writing to the clipboard must happen straight from the tap.
+  fetch('wherever-clash.yaml', { cache: 'no-store' })
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.text();
+    })
+    .then(function (loaded) {
+      text = loaded;
+      each(buttons, function (button) { button.hidden = false; });
+    })
+    .catch(function () { say('load-failed'); });
+  each(buttons, function (button) {
+    button.addEventListener('click', function () {
+      if (text === null) return;
+      navigator.clipboard.writeText(text).then(function () { say('copied'); }, function () { say('copy-failed'); });
     });
   });
 })();
