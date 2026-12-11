@@ -152,16 +152,16 @@ rules:
 <figure><img src="images/setup/zh-clashmeta-vpn.png" alt="虛擬網卡的開關已打開，iPhone 詢問是否允許 Clash Meta 加入 VPN 設定" loading="lazy"><figcaption>打開開關，選「允許」</figcaption></figure>
 </div>
 <div class="note">這份設定檔沒有代理伺服器，手機的上網流量都是直接連出去，不會轉送到別的伺服器；它指定用 Cloudflare（1.1.1.1）和 Google（8.8.8.8）的 DNS 伺服器查詢網域名稱。如果要手動連線，請在想去哪 GPS 的「設定 › 連線」關閉「自動連線 Clash」，每次使用前先開啟 Clash Meta 的「虛擬網卡」，再打開想去哪 GPS。如果要自動連線，請照下面的步驟設定捷徑。</div>
-<p><strong>選用：讓想去哪 GPS 自動打開 Clash Meta 的 VPN。</strong>做好下面的捷徑之後，打開想去哪 GPS 時如果 VPN 沒開，它會執行這個捷徑，再回到想去哪 GPS。這也是我們在 2026 年 12 月 11 日在同一支 iPhone 上測試過的做法。</p>
+<p><strong>選用：讓想去哪 GPS 自動打開 Clash Meta 的 VPN。</strong>做好下面的捷徑之後，打開想去哪 GPS 時如果 VPN 沒開，它會執行這個捷徑，再回到想去哪 GPS。2026 年 12 月 11 日，我們在同一支 iPhone 上用這個捷徑成功開啟 VPN。</p>
 <ol class="steps">
-<li>打開 iPhone 的「捷徑」App，新增一個捷徑，名稱取為「Wherever Clash」。名稱要完全一樣，想去哪 GPS 是用名稱找到它的。已經有同名的舊捷徑（給原本的 Clash 用的）的話，直接改它的內容，把原本的動作刪掉。</li>
-<li>加入 Clash Meta 的動作「开关接管」，把「接管」設為「虚拟网卡」。這個動作的文字是簡體中文。</li>
+<li>打開 iPhone 的「捷徑」App，新增一個捷徑，名稱取為「Wherever Clash」。名稱要完全一樣，想去哪 GPS 是用名稱找到它的。已經有同名的舊捷徑的話，直接改它的內容，把原本的動作刪掉。</li>
+<li>在動作的搜尋欄輸入「VPN」，加入 iPhone 內建的 VPN 動作（藍色地球圖示），把它設成「連線」和「Clash Meta」。要先做完上面打開「虛擬網卡」的那一步，「Clash Meta」才會出現在可以選的 VPN 裡。</li>
 <li>再加入「等待」，時間設為 1 秒。</li>
 <li>到想去哪 GPS 的「設定 › 連線」，打開「自動連線 Clash」，再打開它下面的「連上後自動返回」。不要按「加入「Wherever Clash」捷徑」，那個連結加入的是給原本 Clash 用的捷徑。</li>
 </ol>
-<div class="note"><strong>已知的小問題：</strong>Clash Meta 的這個動作會切換開關狀態。我們測試時，從控制中心關掉 VPN 後，Clash Meta 裡的開關仍顯示為開啟。下次打開想去哪 GPS 時，捷徑把這個開關切成關閉，VPN 仍未啟動。如果遇到這個情況，請在 App 切換器中向上滑掉想去哪 GPS，再重新打開。測試時，捷徑再次執行後就開啟了 VPN。要關閉 VPN，請在 Clash Meta 裡操作。</div>
+<div class="note">這一頁稍早的版本用的是 Clash Meta 自己的「开关接管」動作。那個動作會切換開關狀態：我們測試時，從控制中心關掉 VPN 後，下一次捷徑反而把開關切成關閉，VPN 沒有啟動。照那個版本做過的話，請把「开关接管」換成 iPhone 內建的 VPN 動作，設為「連線」，再選「Clash Meta」。</div>
 <div class="shots">
-<figure><img src="images/setup/zh-clashmeta-shortcut.png" alt="捷徑 App 裡名為 Wherever Clash 的捷徑，內容是 Clash Meta 的「开关接管」動作（接管：虚拟网卡）和等待 1 秒" loading="lazy"><figcaption>「Wherever Clash」捷徑的內容</figcaption></figure>
+<figure><img src="images/setup/zh-clashmeta-shortcut.png" alt="捷徑 App 裡名為 Wherever Clash 的捷徑，內容是「連線」「Clash Meta」的 VPN 動作和等待 1 秒" loading="lazy"><figcaption>「Wherever Clash」捷徑的內容</figcaption></figure>
 </div>
 <p><strong>還在用 Clash 1.0.20 或更早版本：</strong>可以繼續用。想去哪 GPS 無法透過 Clash 1.0.21 或更新版本連線。需要重新加入設定檔時，照下面的步驟。</p>
 <ol class="steps">
@@ -322,14 +322,14 @@ rules:
 <li>Tap “Connected, Continue”.</li>
 </ol>
 <div class="note">This profile contains no proxy server: your phone's traffic goes straight out and nothing is relayed through another server. It names the DNS servers of Cloudflare (1.1.1.1) and Google (8.8.8.8) for domain name lookups. For manual connection, leave Auto-connect Clash off in Wherever GPS under Settings › Connection and turn on Clash Meta's virtual network adapter before opening Wherever GPS. For automatic connection, follow the shortcut steps below.</div>
-<p><strong>Optional: let Wherever GPS turn on Clash Meta's VPN by itself.</strong> With the shortcut below, opening Wherever GPS while the VPN is off runs the shortcut and comes back to Wherever GPS. We tested this too on the same iPhone on December 11, 2026.</p>
+<p><strong>Optional: let Wherever GPS turn on Clash Meta's VPN by itself.</strong> With the shortcut below, opening Wherever GPS while the VPN is off runs the shortcut and comes back to Wherever GPS. On December 11, 2026, this shortcut turned the VPN on for us on the same iPhone.</p>
 <ol class="steps">
-<li>Open the Shortcuts app on your iPhone and create a shortcut named “Wherever Clash”. The name must match exactly: Wherever GPS finds the shortcut by its name. If you already have an older shortcut with this name (made for the original Clash), edit that one and delete its old action.</li>
-<li>Add Clash Meta's action 开关接管 (switch takeover) and set 接管 (takeover) to 虚拟网卡 (virtual network adapter). On our iPhone this action's text was in Simplified Chinese.</li>
+<li>Open the Shortcuts app on your iPhone and create a shortcut named “Wherever Clash”. The name must match exactly: Wherever GPS finds the shortcut by its name. If you already have an older shortcut with this name, edit that one and delete its old action.</li>
+<li>Search the actions for “VPN” and add the iPhone's own Set VPN action (blue globe icon). Set it to Connect and choose Clash Meta. Clash Meta appears among the VPNs you can choose only after you have turned its VPN on once, in the step above.</li>
 <li>Then add Wait and set it to 1 second.</li>
 <li>In Wherever GPS, go to Settings › Connection, turn on Auto-connect Clash, then turn on Return Automatically below it. Don't tap Add the “Wherever Clash” Shortcut: that link adds the shortcut made for the original Clash.</li>
 </ol>
-<div class="note"><strong>A known quirk:</strong> This Clash Meta action toggles its switch. In our test, turning the VPN off from Control Center left the switch in Clash Meta showing on. The next time we opened Wherever GPS, the shortcut flipped that switch off and the VPN stayed off. If this happens, swipe up on Wherever GPS in the app switcher, then reopen it. In the test, the shortcut ran again and turned the VPN on. To turn the VPN off, use the switch in Clash Meta.</div>
+<div class="note">An earlier version of this page used Clash Meta's own action, 开关接管. That action toggles: in our test, after the VPN was turned off from Control Center, the next run of the shortcut switched it off instead and the VPN did not start. If you built the shortcut that way, replace 开关接管 with the built-in Set VPN action, select Connect, and choose Clash Meta.</div>
 <p><strong>Still using Clash 1.0.20 or earlier:</strong> it keeps working. Wherever GPS cannot connect through Clash 1.0.21 or later. To add the profile to Clash again, follow these steps.</p>
 <ol class="steps">
 <li>Open this page on your iPhone and tap Share Profile below.
