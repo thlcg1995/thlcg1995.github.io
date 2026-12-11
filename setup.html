@@ -159,6 +159,7 @@ rules:
 <li>再加入「等待」，時間設為 1 秒。</li>
 <li>到想去哪 GPS 的「設定 › 連線」，打開「自動連線 Clash」，再打開它下面的「連上後自動返回」。不要按「加入「Wherever Clash」捷徑」，那個連結加入的是給原本 Clash 用的捷徑。</li>
 </ol>
+<div class="note"><strong>已知的小問題：</strong>Clash Meta 的這個動作會切換開關狀態。我們測試時，從控制中心關掉 VPN 後，Clash Meta 裡的開關仍顯示為開啟。下次打開想去哪 GPS 時，捷徑把這個開關切成關閉，VPN 仍未啟動。如果遇到這個情況，請在 App 切換器中向上滑掉想去哪 GPS，再重新打開。測試時，捷徑再次執行後就開啟了 VPN。要關閉 VPN，請在 Clash Meta 裡操作。</div>
 <div class="shots">
 <figure><img src="images/setup/zh-clashmeta-shortcut.png" alt="捷徑 App 裡名為 Wherever Clash 的捷徑，內容是 Clash Meta 的「开关接管」動作（接管：虚拟网卡）和等待 1 秒" loading="lazy"><figcaption>「Wherever Clash」捷徑的內容</figcaption></figure>
 </div>
@@ -328,6 +329,7 @@ rules:
 <li>Then add Wait and set it to 1 second.</li>
 <li>In Wherever GPS, go to Settings › Connection, turn on Auto-connect Clash, then turn on Return Automatically below it. Don't tap Add the “Wherever Clash” Shortcut: that link adds the shortcut made for the original Clash.</li>
 </ol>
+<div class="note"><strong>A known quirk:</strong> This Clash Meta action toggles its switch. In our test, turning the VPN off from Control Center left the switch in Clash Meta showing on. The next time we opened Wherever GPS, the shortcut flipped that switch off and the VPN stayed off. If this happens, swipe up on Wherever GPS in the app switcher, then reopen it. In the test, the shortcut ran again and turned the VPN on. To turn the VPN off, use the switch in Clash Meta.</div>
 <p><strong>Still using Clash 1.0.20 or earlier:</strong> it keeps working. Wherever GPS cannot connect through Clash 1.0.21 or later. To add the profile to Clash again, follow these steps.</p>
 <ol class="steps">
 <li>Open this page on your iPhone and tap Share Profile below.
