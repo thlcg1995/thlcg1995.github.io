@@ -38,12 +38,23 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 
 <p class="lead">以下是 <strong>iPhone</strong> 版。Android 請看<a href="#android">下方的 Android 設定教學</a>。</p>
 
+<div class="summary" id="notice-clash">
+<p><strong>公告（2026 年 12 月 11 日）：Clash 從 1.0.21 版起，不再支援想去哪 GPS 需要的回環功能。</strong></p>
+<ul>
+<li><strong>版本資訊：</strong>Clash 在 12 月 11 日宣布，下一個 iOS 正式版將移除回環功能。TestFlight 版 1.0.21（247）會忽略設定檔裡的回環設定，不會顯示錯誤。截至 2026 年 12 月 11 日，App Store 提供的仍是 1.0.20，1.0.21 的上架日期尚未公布。新版上架後，已安裝的 Clash 也可能自動更新。</li>
+<li><strong>連線時會怎樣：</strong>如果你使用 Clash 1.0.21 或更新版本，想去哪 GPS 就無法透過 Clash 連線。嘗試傳送時，想去哪 GPS 會顯示以「無法開啟開發者通道」開頭的訊息。在這些版本的 Clash 裡，依照訊息檢查 10.7.0.1 的回環設定也無法恢復連線。</li>
+<li><strong>不受影響：</strong>Clash 1.0.20 和更早的版本，以及還裝著 LocalDevVPN 的 iPhone。</li>
+<li><strong>準備訂閱：</strong>如果你需要安裝 Clash，請在開始 7 天免費試用前，到 App Store 確認 Clash 的版本。如果是 1.0.21 或更新版本，而你的 iPhone 也沒有安裝 LocalDevVPN，目前就沒有我們測試過、可供你使用的免費連線方式，請先不要訂閱。</li>
+<li><strong>試用中或已付費訂閱：</strong>如果你已無法使用想去哪 GPS，可以到 iPhone 的「設定 › Apple 帳號 › 訂閱」，選擇「想去哪 GPS」並取消訂閱。</li>
+</ul>
+</div>
+
 <div class="summary" id="notice">
 <p><strong>公告（2026 年 12 月 10 日）：LocalDevVPN 目前無法從 App Store 下載。</strong></p>
 <ul>
 <li><strong>已經安裝 LocalDevVPN：</strong>可以照常使用，請不要刪除它。</li>
 <li><strong>以前下載過，但現在手機上沒有：</strong>到 App Store 點右上角的頭像，在已購買的 App 裡找 LocalDevVPN。LocalDevVPN 的開發者表示，下載過的人仍然可以重新下載。</li>
-<li><strong>新用戶：</strong>請改用免費的 Clash，步驟在<a href="setup.html#zh-3">設定教學的第 3 步</a>。</li>
+<li><strong>新用戶：</strong>原本可以改用免費的 Clash（步驟在<a href="setup.html#zh-3">設定教學的第 3 步</a>），但請先看上面 12 月 11 日的公告。</li>
 </ul>
 </div>
 <p class="lead">第一次使用要完成四個步驟，大約五分鐘，不需要電腦。之後每次使用只要打開 App 就可以傳送。</p>
@@ -91,7 +102,7 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 
 <h2 id="zh-3">3. 安裝並連接通道 App</h2>
 <p>想去哪 GPS 需要另一個 App 在 iPhone 上建立一條私人通道，才能和 iPhone 的定位系統溝通。</p>
-<p><strong>新用戶：用免費的 Clash。</strong>LocalDevVPN 目前無法從 App Store 下載，所以請改用 Clash。</p>
+<p><strong>以下步驟只適用於 Clash 1.0.20 或更早版本。</strong>如果你打算安裝免費的 Clash，請先到 App Store 確認版本。想去哪 GPS 無法透過 Clash 1.0.21 或更新版本連線。<a href="#notice-clash">查看 12 月 11 日的公告</a>。</p>
 <ol class="steps">
 <li>從 App Store 安裝「<a href="https://apps.apple.com/app/id6794257189">Clash - 基於規則的網路代理工具</a>」，它是免費的。</li>
 <li>用 iPhone 開啟這個頁面，按下面的「分享設定檔」。
@@ -153,12 +164,23 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <nav class="platforms" aria-label="Choose your phone"><a href="#en">iPhone</a><a href="#android-en">Android</a></nav>
 <p class="lead">This is the <strong>iPhone</strong> guide. For Android, see <a href="#android-en">the Android setup guide</a> below.</p>
 
+<div class="summary" id="notice-clash-en">
+<p><strong>Notice (December 11, 2026): starting with version 1.0.21, Clash no longer supports the loopback feature Wherever GPS needs.</strong></p>
+<ul>
+<li><strong>Version information:</strong> On December 11, Clash announced that its next iOS release would remove loopback support. TestFlight version 1.0.21 (247) ignores the loopback setting in a profile without showing an error. As of December 11, 2026, the App Store still offered 1.0.20, and the release date for 1.0.21 was unknown. Installed copies of Clash may update automatically after release.</li>
+<li><strong>What happens when you connect:</strong> Wherever GPS cannot connect through Clash 1.0.21 or later. When you try to teleport, Wherever GPS shows a message beginning “Couldn't open the developer tunnel.” Checking the loopback setting for 10.7.0.1 cannot restore the connection in these versions of Clash.</li>
+<li><strong>Not affected:</strong> Clash 1.0.20 and earlier, and iPhones that still have LocalDevVPN.</li>
+<li><strong>Before subscribing:</strong> If you need to install Clash, check its version on the App Store before starting the 7-day free trial. If it is 1.0.21 or later and your iPhone does not already have LocalDevVPN, we have no tested free connection method for you. Please hold off on subscribing.</li>
+<li><strong>During your trial or paid subscription:</strong> If you can no longer use Wherever GPS, open iPhone Settings › Apple Account › Subscriptions, select Wherever GPS, and cancel your subscription.</li>
+</ul>
+</div>
+
 <div class="summary" id="notice-en">
 <p><strong>Notice (December 10, 2026): LocalDevVPN can't be downloaded from the App Store right now.</strong></p>
 <ul>
 <li><strong>You already have LocalDevVPN:</strong> it keeps working. Please don't delete it.</li>
 <li><strong>You downloaded it before but it's no longer on your iPhone:</strong> in the App Store, tap your picture at the top right and look for LocalDevVPN in your purchased apps. Its developer says people who downloaded it before can still download it again.</li>
-<li><strong>New users:</strong> use the free Clash app instead. See <a href="setup.html#en-3">step 3 of the setup guide</a>.</li>
+<li><strong>New users:</strong> the free Clash app has been the replacement (see <a href="setup.html#en-3">step 3 of the setup guide</a>), but read the December 11 notice above first.</li>
 </ul>
 </div>
 
@@ -197,7 +219,7 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 
 <h2 id="en-3">3. Install and connect the tunnel app</h2>
 <p>Wherever GPS needs a second app to open a private tunnel on your iPhone so it can reach the iPhone's location system.</p>
-<p><strong>New users: use the free Clash app.</strong> LocalDevVPN can't be downloaded from the App Store right now, so use Clash instead.</p>
+<p><strong>These steps work only with Clash 1.0.20 or earlier.</strong> If you plan to install the free Clash app, check its version on the App Store first. Wherever GPS cannot connect through Clash 1.0.21 or later. <a href="#notice-clash-en">Read the December 11 notice</a>.</p>
 <ol class="steps">
 <li>Install <a href="https://apps.apple.com/app/id6794257189">Clash - Rule Based Proxy</a> from the App Store. It's free.</li>
 <li>Open this page on your iPhone and tap Share Profile below.
