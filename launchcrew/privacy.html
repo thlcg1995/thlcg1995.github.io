@@ -19,7 +19,7 @@
 <p class="meta">最後更新：2026 年 12 月 23 日・<a href="#en">English</a></p>
 
 <div class="summary">
-<p><strong>重點：</strong>LaunchCrew 讓開發者互相測試彼此 App 的封閉測試。為了確認「每天有沒有測」，我們只量測<strong>平台指派給你測試的 App</strong> 每天在前景的秒數，不讀取、不上傳你其他 App 的使用紀錄。我們不賣資料、沒有廣告，也不分析你個人的行為。為了找出並修正當機，App 會用 Google 的 Firebase Crashlytics 傳送錯誤紀錄和開啟 App 的時間，不附上你的帳號。</p>
+<p><strong>重點：</strong>LaunchCrew 讓開發者互相測試彼此 App 的封閉測試。為了確認「每天有沒有測」，我們只量測<strong>平台指派給你測試的 App</strong> 每天在前景的秒數，不讀取、不上傳你其他 App 的使用紀錄。你也可以自己列出在別處答應測試的 App（0.7 版起），這份清單和它的使用時間只留在你的手機上。我們不賣資料、沒有廣告，也不分析你個人的行為。為了找出並修正當機，App 會用 Google 的 Firebase Crashlytics 傳送錯誤紀錄和開啟 App 的時間，不附上你的帳號。</p>
 </div>
 
 <p>本政策說明 LaunchCrew（以下稱「本 App」，由本 App 開發者提供，以下稱「我們」）收集哪些資料、為什麼收集、存在哪裡、保存多久，以及你可以怎麼刪除。</p>
@@ -41,14 +41,16 @@
 
 <h2>2. 使用情況存取權（PACKAGE_USAGE_STATS）</h2>
 <p>你同意後，本 App 會讀取「指派給你測試的 App」進入與離開前景的時間，用來計算當天的秒數。Android 14 及更早版本的系統只提供整台裝置的使用事件，其他 App 的事件會在手機上立即捨棄，不會儲存，也不會上傳。你可以隨時在系統設定中關閉這項權限，關閉後本 App 無法確認你的測試天數。</p>
+<p><strong>你自己的清單（0.7 版起）</strong>：你可以把在別處答應測試的 App 加進「我答應測試的其他 App」，不登入也能用。有使用情況存取權時，本 App 用同樣方式讀取清單裡的 App 當天的前景時間，告訴你今天測過了沒；沒有這項權限時，只記下你從清單開啟過它。清單（App 名稱、套件名稱、測試的起訖日期、最近一次測試的日期）和這些時間只在你的手機上，不會傳給我們或其他人，也不和你的帳號連結。把 App 從清單移除或解除安裝本 App，資料就會刪除。</p>
 
 <h2>3. 其他權限</h2>
 <ul>
 <li><strong>顯示在其他應用程式上層</strong>：測試時在畫面上顯示一個小碼錶，告訴你今天的 30 秒是否完成，滿 30 秒後可自動開啟下一個要測的 App。碼錶不讀取畫面內容。</li>
 <li><strong>前景服務</strong>：碼錶顯示期間需要一個常駐通知。</li>
-<li><strong>通知</strong>：每日提醒、漏測警告與新測試者通知。</li>
+<li><strong>通知</strong>：每日提醒、漏測警告與新測試者通知。你自己清單的晚間提醒由手機自己發出（0.7 版起）。</li>
+<li><strong>開機時執行</strong>（0.7 版起）：手機重新開機後，重新設定你自己清單的晚間提醒。</li>
 <li><strong>網路</strong>：與我們的伺服器（Google Firebase）同步。</li>
-<li><strong>查詢已安裝的 App</strong>：只用來判斷指派的 App 是否已安裝（結果留在手機上，不會上傳）、開啟它，以及登記 App 時讓你從清單中選擇。</li>
+<li><strong>查詢已安裝的 App</strong>：只用來判斷指派的 App 是否已安裝（結果留在手機上，不會上傳）、開啟它，以及登記 App 或加入你自己的清單時讓你選擇。</li>
 </ul>
 
 <h2>4. 誰看得到你的資料</h2>
@@ -65,6 +67,7 @@
 <ul>
 <li>你的時區、推播代碼、測試帳號資料、回報與意見會立即刪除，登入帳號也會一併刪除。</li>
 <li>你登記的 App 立即結束測試；你退出正在測的 App。</li>
+<li>你自己的清單只在手機上、和帳號無關，所以會留著；從清單移除或解除安裝本 App 就會刪除。</li>
 <li>你的登入識別碼和刪除時間會保留約一天，用來擋住刪除前就登入的手機把帳號帶回來，之後自動刪除。</li>
 <li>其他使用者的測試紀錄需要的部分（例如「某位測試者在某段時間測過某個 App」）會保留，但只以無法辨識身分的隨機代碼存放，每天只記是否達標，並保留當時的時區以便計算日期，用來維持他們的測試天數正確。</li>
 <li>如果你刪除帳號時有放鳥紀錄，我們會保留一筆「你的 Google 帳號 ID 經伺服器金鑰雜湊後的代碼」和放鳥次數，最多一年，只用來在同一個 Google 帳號重新註冊時套用同樣的紀錄，避免用刪除帳號規避規則。這個代碼無法還原成你的帳號；沒有放鳥紀錄就不保留。</li>
@@ -98,7 +101,7 @@
 <p class="meta">Last updated: December 23, 2026・<a href="#zh">中文</a></p>
 
 <div class="summary">
-<p><strong>In short:</strong> LaunchCrew lets developers test each other's apps in Google Play closed tests. To confirm that you tested each day, we measure only the daily foreground time of <strong>the apps we assign you to test</strong>; we never read or upload your use of other apps. We do not sell data, show ads, or profile you. To find and fix crashes, the app sends error reports and the times it is opened through Google's Firebase Crashlytics, without your account.</p>
+<p><strong>In short:</strong> LaunchCrew lets developers test each other's apps in Google Play closed tests. To confirm that you tested each day, we measure only the daily foreground time of <strong>the apps we assign you to test</strong>; we never read or upload your use of other apps. You can also list apps you promised to test elsewhere (from version 0.7); that list and the time you use those apps stay on your phone. We do not sell data, show ads, or profile you. To find and fix crashes, the app sends error reports and the times it is opened through Google's Firebase Crashlytics, without your account.</p>
 </div>
 
 <p>This policy explains what LaunchCrew ("the app", provided by its developer, "we") collects, why, where it is stored, how long it is kept and how you can delete it.</p>
@@ -120,14 +123,16 @@
 
 <h2>2. Usage access (PACKAGE_USAGE_STATS)</h2>
 <p>With your permission, the app reads when the apps assigned to you enter and leave the foreground, to count that day's seconds. On Android 14 and earlier the system only offers one usage-event stream for the whole device; other apps' events are discarded on the device immediately and never stored or uploaded. You can turn this permission off in system settings at any time; the app then cannot confirm your testing days.</p>
+<p><strong>Your own list (from version 0.7)</strong>: you can add apps you promised to test elsewhere to "Other apps I promised to test", even without signing in. With usage access, the app reads that day's foreground time of the listed apps in the same way, to tell you whether you have tested them today; without it, the app only notes that you opened them from the list. The list (app name, package name, first and last day of the test, the last day you tested it) and these times stay on your phone. They are not sent to us or anyone else and are not linked to your account. Removing an app from the list or uninstalling LaunchCrew deletes them.</p>
 
 <h2>3. Other permissions</h2>
 <ul>
 <li><strong>Display over other apps</strong>: a small stopwatch shows whether today's 30 seconds are done and can open the next app to test. It does not read the screen.</li>
 <li><strong>Foreground service</strong>: required to show the stopwatch, with an ongoing notification.</li>
-<li><strong>Notifications</strong>: daily reminders, missed-day warnings and new-tester notices.</li>
+<li><strong>Notifications</strong>: daily reminders, missed-day warnings and new-tester notices. The evening reminder of your own list comes from the phone itself (from version 0.7).</li>
+<li><strong>Run at startup</strong> (from version 0.7): sets the evening reminder of your own list again after the phone restarts.</li>
 <li><strong>Internet</strong>: to sync with our servers (Google Firebase).</li>
-<li><strong>Installed apps query</strong>: only to check whether an assigned app is installed (the answer stays on the phone), open it, and let you pick your app when registering.</li>
+<li><strong>Installed apps query</strong>: only to check whether an assigned app is installed (the answer stays on the phone), open it, and let you pick an app when registering one or adding it to your own list.</li>
 </ul>
 
 <h2>4. Who can see your data</h2>
@@ -144,6 +149,7 @@
 <ul>
 <li>Your time zone, push tokens, test logins, reports and feedback are deleted at once, together with your sign-in account.</li>
 <li>Your registered apps stop testing; you leave the tests you were in.</li>
+<li>Your own list is only on the phone and not linked to the account, so it stays; removing its apps or uninstalling LaunchCrew deletes it.</li>
 <li>Your sign-in identifier and the time of deletion are kept for about a day, so that a phone signed in before cannot bring the account back, and are then deleted automatically.</li>
 <li>What other users' testing records need (for example, that a tester tested an app during a period) is kept only under a random code that does not identify you, with each day reduced to valid or not and the time zone those days were counted in, so their testing days stay correct.</li>
 <li>If you had abandoned tests when you deleted your account, we keep a code derived from your Google account ID with a server-side secret key, together with the number of abandoned tests, for at most one year. It is used only to apply the same record if the same Google account signs up again, so deleting an account cannot be used to escape the rules. The code cannot be turned back into your account; nothing is kept if you had no abandoned tests.</li>
