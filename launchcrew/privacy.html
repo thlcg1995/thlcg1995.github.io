@@ -16,7 +16,7 @@
 <main class="wrap">
 <article id="zh">
 <h1>隱私權政策</h1>
-<p class="meta">最後更新：2026 年 12 月 22 日・<a href="#en">English</a></p>
+<p class="meta">最後更新：2026 年 12 月 23 日・<a href="#en">English</a></p>
 
 <div class="summary">
 <p><strong>重點：</strong>LaunchCrew 讓開發者互相測試彼此 App 的封閉測試。為了確認「每天有沒有測」，我們只量測<strong>平台指派給你測試的 App</strong> 每天在前景的秒數，不讀取、不上傳你其他 App 的使用紀錄。我們不賣資料、沒有廣告，也不分析你個人的行為。為了找出並修正當機，App 會用 Google 的 Firebase Crashlytics 傳送錯誤紀錄和開啟 App 的時間，不附上你的帳號。</p>
@@ -35,6 +35,7 @@
 <tr><td>你送出的問題回報與意見</td><td>轉給該 App 的開發者。開發者看到的是「測試者 1、測試者 2」這樣的編號，不是你的身分。</td></tr>
 <tr><td>推播通知用的裝置代碼（Firebase Cloud Messaging）</td><td>傳送每日測試提醒與「新測試者加入」通知。</td></tr>
 <tr><td>當機與錯誤紀錄（Firebase Crashlytics，0.5 版起）：發生的程式位置與錯誤訊息、時間、App 版本、手機廠牌與型號、Android 版本、記憶體與儲存空間、螢幕方向、是否已取得 root 權限，以及隨機產生的安裝代碼。另外，開啟本 App 時，或離開 30 分鐘以上再回來時（不論有沒有當機），也會傳送：當時的時間、App 版本、手機廠牌與型號、Android 版本、網路連線類型和安裝代碼</td><td>找出並修正問題，估計有多少人受影響、有多少次使用沒有當機。不附上你的帳號、電子郵件或測試紀錄。</td></tr>
+<tr><td>App 與裝置檢查（Google Play Integrity，透過 Firebase App Check，0.6 版起）：這是不是從 Google Play 安裝、沒有被改過的本 App，以及手機是不是正常的 Android 裝置。Google 把結果做成有期限的驗證碼（最多 7 天），存在手機上，連線時附給我們的伺服器（拿不到時就不附）</td><td>用來防止有人用模擬器或改過的 App 假造測試紀錄。剛推出時只觀察整體結果，不會因此擋下任何人。驗證碼不含你的帳號，我們也不保存。</td></tr>
 <tr><td>放鳥紀錄（中途退出或連續多天沒測的次數）</td><td>執行使用條款中的放鳥規則（下一個 App 要多做幾個測試、停用免費方案）。</td></tr>
 </table>
 
@@ -55,7 +56,7 @@
 <li><strong>你測試的 App 的開發者</strong>：看到你以編號顯示的每日測試狀態、連續天數、回報與意見，看不到你的帳號、電子郵件或時區。</li>
 <li><strong>其他測試者</strong>：看不到你的任何資料。</li>
 <li><strong>Google Play 與 Google 群組</strong>：要成為某個 App 的封閉測試者，你需要加入我們的 Google 群組，並在 Google Play 加入該測試。這兩件事由 Google 處理，適用 Google 隱私權政策；群組成員的電子郵件地址可能被群組管理員（我們）看到。</li>
-<li><strong>服務供應商</strong>：帳號、測試紀錄和伺服器程式存放在 Google Firebase（Authentication、Cloud Firestore、Cloud Functions）位於美國的伺服器；推播（Cloud Messaging）和當機紀錄（Crashlytics）可能在 Google 其他地區的伺服器處理。Google 依其資料處理條款代我們處理資料。</li>
+<li><strong>服務供應商</strong>：帳號、測試紀錄和伺服器程式存放在 Google Firebase（Authentication、Cloud Firestore、Cloud Functions）位於美國的伺服器；推播（Cloud Messaging）、當機紀錄（Crashlytics）和 App 與裝置檢查（Play Integrity、App Check）可能在 Google 其他地區的伺服器處理。Google 依其資料處理條款代我們處理資料。</li>
 </ul>
 <p>我們不出售、不出租你的資料，也不提供給廣告商。</p>
 
@@ -64,7 +65,8 @@
 <ul>
 <li>你的時區、推播代碼、測試帳號資料、回報與意見會立即刪除，登入帳號也會一併刪除。</li>
 <li>你登記的 App 立即結束測試；你退出正在測的 App。</li>
-<li>其他使用者的測試紀錄需要的部分（例如「某位測試者在某段時間測過某個 App」）會保留，但只以無法辨識身分的隨機代碼存放，每天只記是否達標，用來維持他們的測試天數正確。</li>
+<li>你的登入識別碼和刪除時間會保留約一天，用來擋住刪除前就登入的手機把帳號帶回來，之後自動刪除。</li>
+<li>其他使用者的測試紀錄需要的部分（例如「某位測試者在某段時間測過某個 App」）會保留，但只以無法辨識身分的隨機代碼存放，每天只記是否達標，並保留當時的時區以便計算日期，用來維持他們的測試天數正確。</li>
 <li>如果你刪除帳號時有放鳥紀錄，我們會保留一筆「你的 Google 帳號 ID 經伺服器金鑰雜湊後的代碼」和放鳥次數，最多一年，只用來在同一個 Google 帳號重新註冊時套用同樣的紀錄，避免用刪除帳號規避規則。這個代碼無法還原成你的帳號；沒有放鳥紀錄就不保留。</li>
 <li>資料庫每天自動備份一次，備份只用來在系統故障時復原，最多保留 7 天後自動刪除。所以已刪除的資料最晚會在 7 天後從備份中消失。</li>
 <li>當機與錯誤紀錄（包括開啟本 App 的時間）不和你的帳號連結，所以刪除帳號時無法一併找出；Google 保存當機紀錄 90 天後開始刪除。</li>
@@ -73,7 +75,7 @@
 <h2>6. 你的權利（依所在地法律）</h2>
 <p>依你所在地的法律（例如歐盟／歐洲經濟區與英國的 GDPR、美國加州的 CCPA／CPRA，或其他地區的個人資料保護法），你可能有權：查閱我們持有的你的資料、更正、刪除、取得可攜式副本、限制或反對處理、撤回同意（例如關閉使用情況存取權或通知），以及向當地資料保護主管機關申訴。請寄信到 <a href="mailto:thlcg1995@gmail.com">thlcg1995@gmail.com</a> 提出，我們會在 30 天內回覆；為保護你，可能需要確認你是帳號本人。</p>
 <p><strong>處理依據（GDPR）</strong>：提供你要求的服務所必需（帳號、配對、測試紀錄）；我們的正當利益（防止作弊與規避放鳥規則、維護其他使用者的測試紀錄、找出並修正當機與錯誤）；你的同意（使用情況存取權、通知）。</p>
-<p><strong>跨境傳輸</strong>：資料主要存放在美國的 Google Firebase 伺服器（推播和當機紀錄可能在其他地區處理）。Google 依其資料處理條款（含歐盟標準契約條款）提供保護。</p>
+<p><strong>跨境傳輸</strong>：資料主要存放在美國的 Google Firebase 伺服器（推播、當機紀錄和 App 與裝置檢查可能在其他地區處理）。Google 依其資料處理條款（含歐盟標準契約條款）提供保護。</p>
 <p><strong>美國加州</strong>：我們不出售你的個人資訊，也不為跨情境行為廣告分享。</p>
 
 <h2>7. 安全</h2>
@@ -93,7 +95,7 @@
 
 <article id="en" lang="en">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: December 22, 2026・<a href="#zh">中文</a></p>
+<p class="meta">Last updated: December 23, 2026・<a href="#zh">中文</a></p>
 
 <div class="summary">
 <p><strong>In short:</strong> LaunchCrew lets developers test each other's apps in Google Play closed tests. To confirm that you tested each day, we measure only the daily foreground time of <strong>the apps we assign you to test</strong>; we never read or upload your use of other apps. We do not sell data, show ads, or profile you. To find and fix crashes, the app sends error reports and the times it is opened through Google's Firebase Crashlytics, without your account.</p>
@@ -112,6 +114,7 @@
 <tr><td>Problem reports and feedback you send</td><td>Passed to that app's developer, who sees "Tester 1, Tester 2", not who you are.</td></tr>
 <tr><td>A push token (Firebase Cloud Messaging)</td><td>For daily reminders and "new testers joined" notifications.</td></tr>
 <tr><td>Crash and error reports (Firebase Crashlytics, from version 0.5): where in the code it happened and the error message, the time, app version, phone maker and model, Android version, memory and storage, screen orientation, whether the phone is rooted, and randomly generated installation codes. Also, when you open the app or return to it after 30 minutes or more, whether or not it crashes: the time, app version, phone maker and model, Android version, type of network connection and an installation code</td><td>To find and fix problems, and to estimate how many people are affected and how often the app runs without a crash. Your account, email and testing records are not attached.</td></tr>
+<tr><td>App and device check (Google Play Integrity through Firebase App Check, from version 0.6): whether this is our own app, unmodified and installed from Google Play, and whether the phone is a genuine Android device. Google puts the result into a code that is valid for at most 7 days, is kept on the phone and goes to our server with the app's requests (when there is none, they go without it)</td><td>To prevent testing records faked with emulators or modified copies of the app. At first we only watch the overall results and turn nobody away because of them. The code does not contain your account, and we do not store it.</td></tr>
 <tr><td>Your abandonment record (tests left early or missed for several days)</td><td>To apply the abandonment rules in the Terms (extra tests for your next app, closing the free plan).</td></tr>
 </table>
 
@@ -132,7 +135,7 @@
 <li><strong>Developers of apps you test</strong> see your daily status, streak, reports and feedback under a number, not your account, email or time zone.</li>
 <li><strong>Other testers</strong> see none of your data.</li>
 <li><strong>Google Play and Google Groups</strong>: to be a closed tester you join our Google Group and opt in on Google Play. Google handles both under its own privacy policy; group members' email addresses may be visible to the group managers (us).</li>
-<li><strong>Service providers</strong>: accounts, testing records and our server code are on Google Firebase (Authentication, Cloud Firestore, Cloud Functions) servers in the United States; push messages (Cloud Messaging) and crash reports (Crashlytics) may be processed on Google servers in other regions. Google processes this data on our behalf under its data processing terms.</li>
+<li><strong>Service providers</strong>: accounts, testing records and our server code are on Google Firebase (Authentication, Cloud Firestore, Cloud Functions) servers in the United States; push messages (Cloud Messaging), crash reports (Crashlytics) and app and device checks (Play Integrity, App Check) may be processed on Google servers in other regions. Google processes this data on our behalf under its data processing terms.</li>
 </ul>
 <p>We do not sell or rent your data or share it with advertisers.</p>
 
@@ -141,7 +144,8 @@
 <ul>
 <li>Your time zone, push tokens, test logins, reports and feedback are deleted at once, together with your sign-in account.</li>
 <li>Your registered apps stop testing; you leave the tests you were in.</li>
-<li>What other users' testing records need (for example, that a tester tested an app during a period) is kept only under a random code that does not identify you, with each day reduced to valid or not, so their testing days stay correct.</li>
+<li>Your sign-in identifier and the time of deletion are kept for about a day, so that a phone signed in before cannot bring the account back, and are then deleted automatically.</li>
+<li>What other users' testing records need (for example, that a tester tested an app during a period) is kept only under a random code that does not identify you, with each day reduced to valid or not and the time zone those days were counted in, so their testing days stay correct.</li>
 <li>If you had abandoned tests when you deleted your account, we keep a code derived from your Google account ID with a server-side secret key, together with the number of abandoned tests, for at most one year. It is used only to apply the same record if the same Google account signs up again, so deleting an account cannot be used to escape the rules. The code cannot be turned back into your account; nothing is kept if you had no abandoned tests.</li>
 <li>The database is backed up automatically once a day, only to recover from system failures. Backups are deleted automatically after at most 7 days, so deleted data is gone from backups within 7 days.</li>
 <li>Crash and error reports (including the times the app was opened) are not linked to your account, so they cannot be picked out when you delete it; Google keeps crash reports for 90 days before it starts removing them.</li>
@@ -150,7 +154,7 @@
 <h2>6. Your rights (depending on where you live)</h2>
 <p>Depending on the law where you live (for example the GDPR in the EU/EEA and UK, the CCPA/CPRA in California, or other data protection laws), you may have the right to access the data we hold about you, correct it, delete it, receive a portable copy, restrict or object to processing, withdraw consent (for example by turning off usage access or notifications), and complain to your local data protection authority. Email <a href="mailto:thlcg1995@gmail.com">thlcg1995@gmail.com</a>; we reply within 30 days and may need to confirm that you own the account.</p>
 <p><strong>Legal bases (GDPR)</strong>: necessary to provide the service you ask for (account, matching, testing records); our legitimate interests (preventing cheating and evasion of the abandonment rules, keeping other users' testing records correct, finding and fixing crashes and errors); your consent (usage access, notifications).</p>
-<p><strong>International transfers</strong>: data is mainly stored on Google Firebase servers in the United States (push messages and crash reports may be processed in other regions), protected under Google's data processing terms, including the EU Standard Contractual Clauses.</p>
+<p><strong>International transfers</strong>: data is mainly stored on Google Firebase servers in the United States (push messages, crash reports and app and device checks may be processed in other regions), protected under Google's data processing terms, including the EU Standard Contractual Clauses.</p>
 <p><strong>California</strong>: we do not sell your personal information or share it for cross-context behavioral advertising.</p>
 
 <h2>7. Security</h2>
