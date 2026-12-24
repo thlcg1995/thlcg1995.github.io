@@ -39,6 +39,7 @@
 </div>
 
 <div class="card"><h3>第一次設定？</h3><p>請看<a href="setup.html">圖文設定教學</a>，開發者模式、配對、通道 App 和行動數據，一步一步說明。</p></div>
+<div class="card"><h3>「設定」裡找不到「開發者模式」</h3><p>iPhone 平常不會顯示它，要等 App 正在等待配對時才會出現，不需要電腦。App 也要有「區域網路」權限：第一次詢問時請選「允許」；如果當時沒有允許，請到「設定」› 隱私權與安全性 › 區域網路打開「想去哪」，把 App 關掉重開，再按「開始配對」。完整步驟在<a href="setup.html#zh-nodev">設定教學</a>。</p></div>
 <div class="card"><h3>需要準備什麼？</h3><p>iOS 27 以上的 iPhone、開啟「開發者模式」，以及一個相容的通道 App。2026 年 12 月 11 日，我們在一支 iPhone 上使用 Clash Meta，成功連線並傳送位置；這個做法之後可能失效。也可以繼續使用 Clash 1.0.20 或更早版本，或 iPhone 上已安裝的 LocalDevVPN。第一次打開 App 會帶你完成配對和連線，大約五分鐘，不需要電腦。</p></div>
 <div class="card"><h3>為什麼要關閉行動數據？</h3><p>開著行動數據時，手機上的開發者通道無法建立。只有「連線那一下」需要關閉，連上後就可以再打開，定位會維持。在「設定 › 行動數據」加入自動切換捷徑後，App 會幫你自動切換。</p></div>
 <div class="card"><h3>顯示「未連線 VPN」或「已中斷」</h3><p>打開你的通道 App（Clash Meta、Clash 1.0.20 或更早版本，或 LocalDevVPN），確認它的 VPN 已經開啟，再回到 App 點狀態列或「重新連線」。如果還是不行，請確認連線當下行動數據是關閉的。</p></div>
@@ -78,6 +79,7 @@
 </ul>
 </div>
 <div class="card"><h3>Setting up for the first time?</h3><p>See the <a href="setup.html#en">setup guide</a>: Developer Mode, pairing, the tunnel app and Cellular Data, step by step.</p></div>
+<div class="card"><h3>Developer Mode isn't in Settings</h3><p>iPhone hides it until an app is waiting to pair; you don't need a computer. The app also needs Local Network access: choose Allow the first time it asks. If you didn't, go to Settings › Privacy &amp; Security › Local Network, turn on Wherever, close and reopen the app, then tap Start Pairing. See the <a href="setup.html#en-nodev">setup guide</a> for every step.</p></div>
 <div class="card"><h3>What do I need?</h3><p>An iPhone on iOS 27 or later with Developer Mode on, plus a compatible tunnel app. On December 11, 2026, we connected and used Teleport successfully on one iPhone with Clash Meta; this may stop working later. You can also keep using Clash 1.0.20 or earlier, or LocalDevVPN if it is already installed on your iPhone. The first launch walks you through pairing and connecting in about five minutes, no computer needed.</p></div>
 <div class="card"><h3>Why turn off Cellular Data?</h3><p>The on-device developer tunnel can't open while Cellular Data is on. It only needs to be off at the moment of connecting; turn it back on afterwards and the location stays. Add the auto-switch shortcut in Settings › Cellular Data and the app does it for you.</p></div>
 <div class="card"><h3>It says “VPN not connected” or “Disconnected”</h3><p>Open your tunnel app (Clash Meta, Clash 1.0.20 or earlier, or LocalDevVPN) and make sure its VPN is on, then come back and tap the status pill or Reconnect. If that doesn't help, make sure Cellular Data is off at the moment of connecting.</p></div>

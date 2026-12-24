@@ -74,11 +74,20 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <h2 id="zh-1">1. 打開開發者模式</h2>
 <p>App 要透過 iPhone 內建的「開發者模式」才能設定定位。這是 Apple 提供的功能，打開不會刪除資料，之後也可以再關掉。</p>
 <ol class="steps">
-<li>打開 iPhone 的「設定」› 隱私權與安全性，往下拉到「安全性」區塊。</li>
+<li>打開 iPhone 的「設定」› 隱私權與安全性，往下拉到「安全性」區塊。<strong>如果沒有「開發者模式」，請先看下面的<a href="#zh-nodev">「找不到開發者模式」</a>。</strong></li>
 <li>點「開發者模式」，把開關打開。</li>
 <li>選「重新開機」。開機後跳出提示時選「開啟」，再輸入解鎖密碼。</li>
 <li>回到想去哪 GPS，按「已經打開了，下一步」。</li>
 </ol>
+<div class="card" id="zh-nodev"><h3>找不到「開發者模式」</h3>
+<p>這是正常的，不需要電腦。iPhone 平常不會顯示這個選項，要等 App 正在等待配對時才會出現，而且 App 要有「區域網路」權限。</p>
+<ol class="steps">
+<li>在 App 按「已經打開了，下一步」（還沒打開也先這樣按），再按「開始配對」。詢問「區域網路」時，<strong>一定要選「允許」</strong>。</li>
+<li>到「設定」› 隱私權與安全性 › 區域網路，確認「想去哪」是開的。<strong>如果是關的，打開後要把 App 關掉重開，再按一次「開始配對」；</strong>在等待配對的途中才打開沒有用。</li>
+<li>App 顯示「等待『設定』連線」後，不要關掉 App，回到主畫面。</li>
+<li>把「設定」關掉重開，進入隱私權與安全性，拉到最下面，等 10 到 20 秒，「開發者模式」就會出現。</li>
+<li>打開它並重新開機，然後回 App 重新按「開始配對」，照<a href="#zh-2">「配對這支 iPhone」</a>完成配對。</li>
+</ol></div>
 <div class="shots">
 <figure><img src="images/setup/zh-devmode-app.png" alt="App 裡打開開發者模式的步驟畫面" loading="lazy"><figcaption>App 裡的這一步</figcaption></figure>
 <figure><img src="images/setup/zh-devmode-toggle.png" alt="設定 › 隱私權與安全性最下方的開發者模式開關" loading="lazy"><figcaption>「安全性」區塊裡的「開發者模式」</figcaption></figure>
@@ -88,7 +97,7 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <h2 id="zh-2">2. 配對這支 iPhone</h2>
 <p>這一步讓 App 和 iPhone 的開發者服務建立信任，只需要做一次。過程中會在 App 和「設定」之間切換兩次，請不要強制關閉 App。</p>
 <ol class="steps">
-<li>在 App 按「開始配對」，詢問時允許「區域網路」和「位置」權限。</li>
+<li>在 App 按「開始配對」，詢問時允許「區域網路」和「位置」權限。沒有允許「區域網路」就無法配對；之後才打開的話，要把 App 關掉重開再配對。</li>
 <li>允許通知，這樣 6 位數代碼會以橫幅顯示在「設定」上方，不用切回 App 看。</li>
 <li>打開「設定」› 隱私權與安全性 › 開發者模式，在頁面下方的「其他裝置」點「Pair with Wherever」（iOS 會用英文顯示），再點「配對」。旁邊會有轉圈的符號，稍等幾秒就會出現。</li>
 <li>第一個提示輸入你的<strong>解鎖密碼</strong>。</li>
@@ -154,6 +163,7 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 </div>
 
 <h2 id="zh-6">6. 卡住了怎麼辦</h2>
+<div class="card"><h3>「設定」裡沒有「開發者模式」</h3><p>請確認 App 有「區域網路」權限，而且正在等待配對。做法在<a href="#zh-nodev">「找不到開發者模式」</a>。</p></div>
 <div class="card"><h3>開發者模式裡找不到「Pair with Wherever」</h3><p>請先在 App 按「開始配對」，並讓 App 停在等待的畫面，再去「設定」找，它會出現在開發者模式頁面的下方，可能要等幾秒。如果「Wherever」不見了，回 App 重新開始配對，再重新打開開發者模式頁面。</p></div>
 <div class="card"><h3>按了傳送卻顯示「已中斷」或連不上</h3><p>確認通道 App（Clash Meta、Clash 1.0.20 或更早版本，或 LocalDevVPN）的 VPN 是開著的，並在連線的那一下關閉行動數據。用自動切換捷徑的話，App 會幫你處理。</p></div>
 <div class="card"><h3>代碼沒有出現</h3><p>請允許 App 的通知，代碼會以橫幅出現在「設定」上方；也可以切回 App 查看代碼，再回「設定」輸入。</p></div>
@@ -207,16 +217,25 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <h2 id="en-1">1. Turn on Developer Mode</h2>
 <p>The app sets your location through Developer Mode, a feature built into iOS by Apple. Turning it on doesn't erase anything, and you can turn it off again later.</p>
 <ol class="steps">
-<li>Open the iPhone Settings app › Privacy &amp; Security and scroll down to the Security section.</li>
+<li>Open the iPhone Settings app › Privacy &amp; Security and scroll down to the Security section. <strong>If Developer Mode isn't there, see <a href="#en-nodev">“Developer Mode isn't in Settings”</a> below first.</strong></li>
 <li>Tap Developer Mode and turn it on.</li>
 <li>Choose Restart. After the restart, choose Turn On when asked, then enter your passcode.</li>
 <li>Go back to Wherever GPS and tap “It’s On, Next”.</li>
 </ol>
+<div class="card" id="en-nodev"><h3>Developer Mode isn't in Settings</h3>
+<p>That's normal, and you don't need a computer. iPhone hides this option until an app is waiting to pair, and the app needs Local Network access for that.</p>
+<ol class="steps">
+<li>In the app, tap “It’s On, Next” (even though it isn't on yet), then Start Pairing. When asked about Local Network, <strong>be sure to choose Allow</strong>.</li>
+<li>Go to Settings › Privacy &amp; Security › Local Network and check that Wherever is on. <strong>If it was off, turn it on, close the app, reopen it, and tap Start Pairing again.</strong> Turning it on while the app is already waiting doesn't help.</li>
+<li>When the app says it's waiting for Settings, leave it open and go to the Home Screen.</li>
+<li>Close the Settings app and reopen it, go to Privacy &amp; Security, scroll to the bottom, and wait 10 to 20 seconds. Developer Mode appears.</li>
+<li>Turn it on and restart the iPhone. Then open the app, tap Start Pairing again, and follow <a href="#en-2">“Pair this iPhone”</a>.</li>
+</ol></div>
 
 <h2 id="en-2">2. Pair this iPhone</h2>
 <p>This lets the app talk to the iPhone's developer services. You only do it once. You'll switch between the app and Settings twice; please don't force-quit the app.</p>
 <ol class="steps">
-<li>In the app, tap Start Pairing and allow Local Network and Location when asked.</li>
+<li>In the app, tap Start Pairing and allow Local Network and Location when asked. Pairing can't work without Local Network; if you turn it on later, close and reopen the app before pairing.</li>
 <li>Allow notifications so the 6-digit code shows as a banner on top of Settings.</li>
 <li>Open Settings › Privacy &amp; Security › Developer Mode. Under Other Devices near the bottom of that page, tap “Pair with Wherever”, then Pair. A spinner shows while iOS looks; give it a few seconds.</li>
 <li>At the first prompt, enter your <strong>passcode</strong>.</li>
@@ -267,6 +286,7 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <p>To see what each button on the map does, open Settings › Tutorial in the app.</p>
 
 <h2 id="en-6">6. If you get stuck</h2>
+<div class="card"><h3>Developer Mode isn't in Settings</h3><p>Make sure the app has Local Network access and is waiting to pair. The steps are under <a href="#en-nodev">“Developer Mode isn't in Settings”</a>.</p></div>
 <div class="card"><h3>I can't find “Pair with Wherever” in Developer Mode</h3><p>Tap Start Pairing in the app first and leave it waiting, then look near the bottom of the Developer Mode page; it can take a few seconds to appear. If “Wherever” disappears, start pairing again in the app and reopen the Developer Mode page.</p></div>
 <div class="card"><h3>Teleport says Disconnected or can't connect</h3><p>Make sure your tunnel app's VPN (Clash Meta, Clash 1.0.20 or earlier, or LocalDevVPN) is on, and turn off Cellular Data at the moment of connecting. With the Auto Switch shortcut, the app does this for you.</p></div>
 <div class="card"><h3>The code doesn't appear</h3><p>Allow notifications so the code shows as a banner on top of Settings, or switch back to the app to read it.</p></div>
