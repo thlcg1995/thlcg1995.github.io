@@ -14,3 +14,4 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 
 .button { display: inline-block; padding: .7em 1.4em; border-radius: 999px; background: #59c7b8; color: #06201d; font-weight: 600; text-decoration: none; }
 .button:hover { opacity: .9; }
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
