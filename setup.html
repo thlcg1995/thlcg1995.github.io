@@ -112,13 +112,21 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 
 <h2 id="zh-3">3. 安裝並連接通道 App</h2>
 <p>想去哪 GPS 需要另一個 App 在 iPhone 上建立一條私人通道，才能和 iPhone 的定位系統溝通。</p>
-<p>請依你的情況選一種：</p>
-<ul>
-<li><strong>第一次設定、手機上還沒有通道 App，或原本的 Clash 更新後連不上：</strong>請照<a href="setup-clash-meta.html">Clash Meta 設定教學</a>做（另一頁），做完再回到這一頁的<a href="#zh-4">第 4 步</a>。</li>
-<li><strong>已經在用 Clash 1.0.20 或更早版本：</strong>可以繼續用，步驟在下面，和之前一樣。</li>
-<li><strong>已經安裝 LocalDevVPN：</strong>可以照常使用，步驟在下面，和之前一樣。</li>
-<li><strong>想用自己的 VPN App：</strong>它的 VPN 要能把 10.7.0.1 回環到這支 iPhone。可以參考 <a href="setup-clash-meta.html#zh-other">Clash Meta 設定教學最後的「用其他 VPN App」</a>。想要自動連線，請在想去哪 GPS 的「設定 › 連線」打開「自動連線 VPN」和下面的「連上後自動返回」（沒有裝 Clash 也可以），捷徑名稱一定要是「Wherever Clash」。不用自動連線的話，每次使用前先手動連上 VPN。</li>
-</ul>
+<p>請用 <strong>Clash Meta</strong>。下面這一頁有完整步驟和圖片，做完再回到這一頁的<a href="#zh-4">第 4 步</a>。</p>
+<p><a class="button" href="setup-clash-meta.html">打開 Clash Meta 設定教學</a></p>
+<h3 id="zh-other-apps">備用方案：手機裡已經有其他 VPN App</h3>
+<p>手機裡已經有 LocalDevVPN、Clash 1.0.20 或更早版本，或其他支援回環功能的 VPN App 的話，可以繼續用，不用安裝 Clash Meta。點開你用的那一個：</p>
+<details><summary><strong>LocalDevVPN</strong></summary>
+<p><strong>已經安裝 LocalDevVPN：</strong>可以照常使用，請不要刪除它。</p>
+<ol class="steps">
+<li>打開 LocalDevVPN 並開啟 VPN，預設的 IP 不用更改。</li>
+<li>回到想去哪 GPS，按「已連線，繼續」。</li>
+</ol>
+<div class="shots">
+<figure><img src="images/setup/zh-vpn-on.png" alt="LocalDevVPN 已連線的畫面" loading="lazy"><figcaption>LocalDevVPN 已連線</figcaption></figure>
+</div>
+</details>
+<details><summary><strong>Clash 1.0.20 或更早版本</strong>（「分享設定檔」按鈕在這裡）</summary>
 <p><strong>已經在用 Clash 1.0.20 或更早版本：</strong>可以繼續用。想去哪 GPS 無法透過 Clash 1.0.21 或更新版本連線；Clash 更新後連不上的話，請改看 <a href="setup-clash-meta.html">Clash Meta 設定教學</a>。需要重新設定或重新加入設定檔時，照下面的步驟。</p>
 <ol class="steps">
 <li>用 iPhone 開啟這個頁面，按下面的「分享設定檔」。
@@ -131,14 +139,10 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <li>按「已連線，繼續」。</li>
 </ol>
 <div class="note"><strong>開著 Clash 時上網變慢？</strong>1.2.2 和更早的版本在 App 裡分享的設定檔可能會讓上網變慢。請照上面的步驟把新的設定檔加入 Clash，並選用新加入的那一份。連不上的話，到 Clash 的「更多 › 連線行為 › VPN」關閉「包括所有網路」，再試一次。</div>
-<p><strong>已經安裝 LocalDevVPN：</strong>可以照常使用，請不要刪除它。</p>
-<ol class="steps">
-<li>打開 LocalDevVPN 並開啟 VPN，預設的 IP 不用更改。</li>
-<li>回到想去哪 GPS，按「已連線，繼續」。</li>
-</ol>
-<div class="shots">
-<figure><img src="images/setup/zh-vpn-on.png" alt="LocalDevVPN 已連線的畫面" loading="lazy"><figcaption>LocalDevVPN 已連線</figcaption></figure>
-</div>
+</details>
+<details><summary><strong>自己的 VPN App</strong></summary>
+<p><strong>想用自己的 VPN App：</strong>它的 VPN 要能把 10.7.0.1 回環到這支 iPhone。可以參考 <a href="setup-clash-meta.html#zh-other">Clash Meta 設定教學最後的「用其他 VPN App」</a>。想要自動連線，請在想去哪 GPS 的「設定 › 連線」打開「自動連線 VPN」和下面的「連上後自動返回」（沒有裝 Clash 也可以），捷徑名稱一定要是「Wherever Clash」。不用自動連線的話，每次使用前先手動連上 VPN。</p>
+</details>
 
 <h2 id="zh-4">4. 設定行動數據</h2>
 <p>iPhone 開著行動數據時，App 沒辦法建立連線。只有<strong>連線的那一下</strong>需要關閉，連上之後就可以再打開，定位會維持不變。Wi‑Fi 開或關都可以。</p>
@@ -245,13 +249,18 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 
 <h2 id="en-3">3. Install and connect the tunnel app</h2>
 <p>Wherever GPS needs a second app to open a private tunnel on your iPhone so it can reach the iPhone's location system.</p>
-<p>Choose the one that fits you:</p>
-<ul>
-<li><strong>You need a tunnel app for your first setup, or Clash stopped connecting after an update:</strong> follow the <a href="setup-clash-meta.html#en">Clash Meta setup guide</a> (a separate page), then come back to <a href="#en-4">step 4</a> on this page.</li>
-<li><strong>Already using Clash 1.0.20 or earlier:</strong> it keeps working; the steps are below, as before.</li>
-<li><strong>You already have LocalDevVPN:</strong> it keeps working; the steps are below, as before.</li>
-<li><strong>You want to use your own VPN app:</strong> its VPN must be able to loop 10.7.0.1 back to this iPhone. See <a href="setup-clash-meta.html#en-other">“Using another VPN app” at the end of the Clash Meta setup guide</a>. To connect automatically, turn on Auto-connect VPN and Return Automatically below it in Wherever GPS under Settings › Connection (no Clash needed), and name the shortcut exactly “Wherever Clash”. Without automatic connection, connect your VPN manually before each use.</li>
-</ul>
+<p>Use <strong>Clash Meta</strong>. The page below has the full steps with pictures; when you're done, come back to <a href="#en-4">step 4</a> on this page.</p>
+<p><a class="button" href="setup-clash-meta.html#en">Open the Clash Meta setup guide</a></p>
+<h3 id="en-other-apps">Other options: you already have another VPN app</h3>
+<p>If your iPhone already has LocalDevVPN, Clash 1.0.20 or earlier, or another VPN app that supports loopback, you can keep using it and don't need Clash Meta. Open the one you use:</p>
+<details><summary><strong>LocalDevVPN</strong></summary>
+<p><strong>You already have LocalDevVPN:</strong> it keeps working. Please don't delete it.</p>
+<ol class="steps">
+<li>Open LocalDevVPN and turn on the VPN; leave the default IP as is.</li>
+<li>Go back to Wherever GPS and tap “Connected, Continue”.</li>
+</ol>
+</details>
+<details><summary><strong>Clash 1.0.20 or earlier</strong> (the Share Profile button is here)</summary>
 <p><strong>Already using Clash 1.0.20 or earlier:</strong> it keeps working. Wherever GPS cannot connect through Clash 1.0.21 or later; if Clash stops connecting after it updates, see the <a href="setup-clash-meta.html#en">Clash Meta setup guide</a>. To set up again or add the profile to Clash again, follow these steps.</p>
 <ol class="steps">
 <li>Open this page on your iPhone and tap Share Profile below.
@@ -264,11 +273,10 @@ button.button{border:0;font:inherit;font-weight:600;cursor:pointer}.share-profil
 <li>Tap “Connected, Continue”.</li>
 </ol>
 <div class="note"><strong>Browsing is slow while Clash is on?</strong> The profile shared from inside the app in version 1.2.2 and earlier can slow down browsing. Follow the steps above to add the new profile to Clash and select the newly added one. If it won't connect, turn off Include All Networks in Clash under More › Connection Behavior › VPN and try again.</div>
-<p><strong>You already have LocalDevVPN:</strong> it keeps working. Please don't delete it.</p>
-<ol class="steps">
-<li>Open LocalDevVPN and turn on the VPN; leave the default IP as is.</li>
-<li>Go back to Wherever GPS and tap “Connected, Continue”.</li>
-</ol>
+</details>
+<details><summary><strong>Your own VPN app</strong></summary>
+<p><strong>You want to use your own VPN app:</strong> its VPN must be able to loop 10.7.0.1 back to this iPhone. See <a href="setup-clash-meta.html#en-other">“Using another VPN app” at the end of the Clash Meta setup guide</a>. To connect automatically, turn on Auto-connect VPN and Return Automatically below it in Wherever GPS under Settings › Connection (no Clash needed), and name the shortcut exactly “Wherever Clash”. Without automatic connection, connect your VPN manually before each use.</p>
+</details>
 
 <h2 id="en-4">4. Set up Cellular Data</h2>
 <p>While Cellular Data is on, the app can't open its connection. It only needs to be off <strong>at the moment of connecting</strong>; turn it back on afterwards and the location stays. Wi‑Fi can be on or off.</p>
